@@ -552,5 +552,7 @@ DL=LOCALDL;
 }
 
 </script>
+<script>(()=>{const B="20261218174202";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/BUILD_ID="(\d+)"/);if(m&&m[1]!==B){let last=0;try{last=+sessionStorage.getItem('upd')||0}catch(e){}if(Date.now()-last>60000){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1])}}}catch(e){}busy=0}
+const BUILD_ID="20261218174202";setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
