@@ -188,6 +188,11 @@ canvas.sig{width:100%;height:110px;border:1px dashed var(--line);border-radius:1
 .pg .rgrp{margin-top:10px;font-weight:700;color:#1B3F6B;background:#eef1f5;border-radius:8px;padding:4px 10px;font-size:12px}
 .pg .rap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.pg .rap>div{border:1px solid #d5dbe3;border-radius:12px;padding:8px 10px;font-size:12px}.pg .rap b{color:#1B3F6B;display:block;font-size:11.5px}.pg .rap .sg{height:44px;display:flex;align-items:center}.pg .rap img{max-height:42px;max-width:100%}.pg .rap small{color:#5b6878}
 .pg .rtile.ok b{color:#0f7a4a}
+.addit{margin:4px 0 14px}.addb{width:100%;border:1.5px dashed #9fb3c8;background:#f6f9fc;color:var(--hd);font:700 14px Tajawal,sans-serif;padding:11px;border-radius:12px}
+.addit label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}.addit textarea{width:100%;box-sizing:border-box;font:15px Tajawal,sans-serif;padding:10px;border:1px solid #cfd8e3;border-radius:10px}
+.addrow{display:flex;gap:8px;margin-top:8px}.addrow button{flex:1;padding:10px;border-radius:10px;font:700 14px Tajawal,sans-serif}
+.cxt{display:inline-block;margin-inline-start:6px;font-size:11px;color:#6b4fbb;background:#efeafd;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.cxdel{margin-inline-start:auto;border:0;background:none;color:#b42318;font:600 12px Tajawal,sans-serif;padding:2px 4px;flex:none}
 .pg .onote{margin-top:6px;padding-top:6px;border-top:1px dashed #f3c7c2;font-size:12.5px}.pg .onote small{display:inline-block;margin-inline-end:10px;color:#3b4a5c}
 .pg .robs{border:1px solid #d5dbe3;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:12.5px}.pg .robs small{color:#5b6878}
 </style>
@@ -203,13 +208,15 @@ const KEY='jawla-v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let ALL={cur:'02',d:{},h:[]};
 let DL=null;
-const blank=f=>({ts:0,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),info:{},ans:{},rep:{},obs:Array.from({length:5},()=>({})),lj:{},ap:FORMS[f].approvers.map((_,i)=>i===0&&ALL.me?{name:ALL.me}:{})});
+const blank=f=>({ts:0,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),info:{},ans:{},cx:{},rep:{},obs:Array.from({length:5},()=>({})),lj:{},ap:FORMS[f].approvers.map((_,i)=>i===0&&ALL.me?{name:ALL.me}:{})});
 const F=()=>FORMS[ALL.cur];
 const S=()=>ALL.d[ALL.cur]||(ALL.d[ALL.cur]=blank(ALL.cur));
 const EXT_F='01',EXT_N=7;
 const base=k=>String(k).split('@')[0];
 const lab=k=>{const[a,e]=String(k).split('@');return e?`${a} (طفاية ${e})`:a};
-function secList(f,s,si){const sec=FORMS[f].sections[si];if(!(f===EXT_F&&si===0))return sec.items.map(([n,t])=>({k:String(n),t}));
+function cxOf(f,s,si){const sec=FORMS[f].sections[si],L=sec.items[sec.items.length-1][0];return((s&&s.cx&&s.cx[si])||[]).map((t,i)=>t==null?null:{k:L+'.'+(i+1),t,cx:si+'|'+i}).filter(Boolean)}
+function secList(f,s,si){return secList0(f,s,si).concat(cxOf(f,s,si))}
+function secList0(f,s,si){const sec=FORMS[f].sections[si];if(!(f===EXT_F&&si===0))return sec.items.map(([n,t])=>({k:String(n),t}));
   const K=+((s&&s.ext)||1),a=sec.items.filter(([n])=>n<=EXT_N),b=sec.items.filter(([n])=>n>EXT_N),o=[];
   for(let e=1;e<=K;e++){if(K>1)o.push({g:'طفاية '+e});a.forEach(([n,t])=>o.push({k:e>1?n+'@'+e:String(n),t}))}
   if(K>1&&b.length)o.push({g:'معدات أخرى'});b.forEach(([n,t])=>o.push({k:String(n),t}));return o}
@@ -217,14 +224,14 @@ const itemsOf=(f,s)=>FORMS[f].sections.flatMap((_,si)=>secList(f,s,si).filter(x=
 const items=()=>itemsOf(ALL.cur,S());
 const SEC={};Object.entries(FORMS).forEach(([f,F2])=>{SEC[f]={};F2.sections.forEach((sec,si)=>sec.items.forEach(([n])=>SEC[f][n]=si))});
 const secOff=(f,si)=>!!(ALL.off&&ALL.off[f]&&ALL.off[f]['s'+si]);
-const isOff=(f,k)=>secOff(f,SEC[f][base(k)]);
+const isOff=(f,k)=>secOff(f,SEC[f][base(k)]??SEC[f][parseInt(base(k))]);
 const actOf=(f,s)=>itemsOf(f,s).filter(([k])=>!isOff(f,k));
 const act=()=>actOf(ALL.cur,S());
 const ncOf=(f,s)=>s?actOf(f,s).filter(([k])=>s.ans[k]==='N'):[];
 const ncList=()=>ncOf(ALL.cur,S());
 const UNIT='القسم المدقَّق';
 const norm=x=>String(x||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ء/g,'').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
-function repOf(f,s){const u=norm(s.info[UNIT]),m={};ncOf(f,s).forEach(([k],i)=>{const prev=u?(ALL.h||[]).filter(r=>r.f===f&&r.rid!==s.rid&&norm(r.unit)===u&&r.nc.map(String).includes(k)).length:null;m[k]={i:i+1,t:prev==null?null:prev+1}});return m}
+function repOf(f,s){const u=norm(s.info[UNIT]),m={};ncOf(f,s).forEach(([k],i)=>{const prev=u&&!k.includes('.')?(ALL.h||[]).filter(r=>r.f===f&&r.rid!==s.rid&&norm(r.unit)===u&&r.nc.map(String).includes(k)).length:null;m[k]={i:i+1,t:prev==null?null:prev+1}});return m}
 const repInfo=()=>repOf(ALL.cur,S());
 const repTxt=(r,short)=>!r?'':(short?r.i:'ملاحظة '+r.i)+' · '+(r.t==null?'—':r.t===1?'جديدة':'المرة '+r.t);
 const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}};
@@ -261,7 +268,7 @@ const fld=(k,lab,type,id)=>{
 const getK=k=>{const p=k.split('|');let o=S();for(let i=0;i<p.length-1;i++){o=o[p[i]]??(o[p[i]]={});}return [o,p[p.length-1]]};
 const readK=k=>k.split('|').reduce((o,p)=>o==null?undefined:o[p],S());
 function fillVals(root){root.querySelectorAll('[data-k]').forEach(e=>{e.value=readK(e.dataset.k)??''})}
-function itemHtml([n,t]){const a=S().ans[n]||'';return `<div class="item ${a}" id="it${n}"><div class="q"><span class="num">${base(n)}</span><span>${esc(t)}</span></div><div class="seg" role="group" aria-label="بند ${n}">${['C','N','X'].map(v=>`<button type="button" class="${v}" data-a="${n}|${v}" aria-pressed="${a===v}">${AL[v]}</button>`).join('')}</div><div class="rep" id="rp${n}"></div><div class="thumbs" id="th${n}"></div></div>`}
+function itemHtml([n,t,cx]){const a=S().ans[n]||'';return `<div class="item ${a}${cx?' cxi':''}" id="it${n}"><div class="q"><span class="num">${base(n)}</span><span>${esc(t)}${cx?`<small class="cxt">بند مضاف</small>`:''}</span>${cx?`<button type="button" class="cxdel" data-cxdel="${cx}" aria-label="حذف البند المضاف ${n}">حذف</button>`:''}</div><div class="seg" role="group" aria-label="بند ${n}">${['C','N','X'].map(v=>`<button type="button" class="${v}" data-a="${n}|${v}" aria-pressed="${a===v}">${AL[v]}</button>`).join('')}</div><div class="rep" id="rp${n}"></div><div class="thumbs" id="th${n}"></div></div>`}
 function render(){
   const f=F(),n=f.sections.length;
   $('pick').innerHTML=Object.entries(FORMS).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>`<option value="${k}"${k===ALL.cur?' selected':''}>${esc(v.title.replace('نموذج فحص ',''))}</option>`).join('');
@@ -271,7 +278,7 @@ function render(){
     if(ALL.cur===EXT_F&&si===0)ex=`<div class="card extc"><label for="extN">عدد الطفايات في الموقع</label><select id="extN">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${K===i+1?' selected':''}>${i+1}</option>`).join('')}</select><p class="hint">إذا كانت أكثر من طفاية، يفتح فحص مستقل لكل طفاية (البنود 1 – ${EXT_N}).</p></div>`;
     const off=secOff(ALL.cur,si),cntS=secList(ALL.cur,S(),si).filter(x=>x.k).length;
     const tg=`<div class="tg sect"><span>${off?'إخفاء — القسم مخفي':'تشغيل — القسم ظاهر'}</span><button type="button" class="sw${off?'':' on'}" data-off="s${si}" role="switch" aria-checked="${!off}" aria-label="تشغيل أو إخفاء ${esc(s.title)}"><i></i></button></div>`;
-    return `<section><h2>${esc(s.title)} <small style="font-size:13px;color:var(--mut);font-weight:400">البنود ${s.items[0][0]} – ${s.items[s.items.length-1][0]}</small></h2>${tg}${off?`<div class="secoff">القسم مخفي — لا يُحسب في الجولة (${cntS} بند)</div>`:ex+secList(ALL.cur,S(),si).map(x=>x.g?`<div class="exth">${esc(x.g)}</div>`:itemHtml([x.k,x.t])).join('')}</section>`}).join('');
+    return `<section><h2>${esc(s.title)} <small style="font-size:13px;color:var(--mut);font-weight:400">البنود ${s.items[0][0]} – ${s.items[s.items.length-1][0]}</small></h2>${tg}${off?`<div class="secoff">القسم مخفي — لا يُحسب في الجولة (${cntS} بند)</div>`:ex+secList(ALL.cur,S(),si).map(x=>x.g?`<div class="exth">${esc(x.g)}</div>`:itemHtml([x.k,x.t,x.cx])).join('')+`<div class="addit" id="ad${si}"><button type="button" class="addb" data-add="${si}">+ إضافة بند في هذا القسم</button></div>`}</section>`}).join('');
   $('hObs').textContent=ORD[n+1]+': الملاحظات المرصودة والإجراءات التصحيحية';
   $('hLj').textContent=ORD[n+2]+': ملاحظات تُرفع إلى لجنة السلامة العليا برئاسة مدير المستشفى';
   $('hAp').textContent=ORD[n+3]+': اعتماد الجولة';
@@ -365,6 +372,15 @@ document.addEventListener('click',e=>{
   const it=$('it'+n);it.className='item '+(s.ans[n]||'');it.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===n+'|'+s.ans[n]));
   save();renderLj();stats();
 });
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-addok],[data-addx],[data-cxdel]');if(!b)return;
+  if(b.dataset.add!=null){const si=b.dataset.add;$('ad'+si).innerHTML=`<label for="adt${si}">نص البند الجديد</label><textarea id="adt${si}" rows="2" placeholder="مثال: نقطة التجمع موضحة ومعلَّمة"></textarea><div class="addrow"><button type="button" class="pri" data-addok="${si}">إضافة</button><button type="button" data-addx="${si}">إلغاء</button></div>`;$('adt'+si).focus();return}
+  if(b.dataset.addx!=null){const y=scrollY;render();scrollTo(0,y);return}
+  if(b.dataset.addok!=null){const si=+b.dataset.addok,t=($('adt'+si).value||'').trim();if(!t){msg('اكتب نص البند أولاً');return}
+    const s=S();s.cx=s.cx||{};(s.cx[si]=s.cx[si]||[]).push(t);const y=scrollY;render();scrollTo(0,y);save();
+    const L=cxOf(ALL.cur,s,si),k=L[L.length-1].k,el=$('it'+k);if(el)el.scrollIntoView({block:'center'});msg('تمت إضافة البند '+k);return}
+  if(b.dataset.cxdel!=null){const[si,i]=b.dataset.cxdel.split('|').map(Number),s=S(),sec=F().sections[si],k=sec.items[sec.items.length-1][0]+'.'+(i+1);
+    if((s.ph||[]).some(p=>String(p.n)===k)){msg('احذف صور البند أولاً');return}
+    s.cx[si][i]=null;delete s.ans[k];if(s.lj)delete s.lj[k];if(s.ob)delete s.ob[k];const y=scrollY;render();scrollTo(0,y);save();msg('تم حذف البند المضاف '+k)}});
 document.addEventListener('change',e=>{if(e.target.id!=='extN')return;const v=+e.target.value,s=S();s.ext=v;
   for(const k of Object.keys(s.ans))if(k.includes('@')&&+k.split('@')[1]>v)delete s.ans[k];
   for(const k of Object.keys(s.lj))if(k.includes('@')&&+k.split('@')[1]>v)delete s.lj[k];
