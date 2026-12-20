@@ -324,7 +324,7 @@ function renderLj(){
 }
 function waText(){
   const f=F(),s=S(),L=ncList(),R=repInfo(),inf=s.info;
-  let t=`*لجنة السلامة الأسبوعية*\n${f.title}\nالوقت: ${stamp()}\n`;
+  let t=`*لجنة السلامة الأسبوعية*\n${f.title}${inf[UNIT]?' — '+inf[UNIT]:''}\nالوقت: ${stamp()}\n`;
   f.info.forEach(l=>{if(inf[l])t+=`${l}: ${inf[l]}\n`});
   const np=phList().length;if(np)t+=`عدد الصور المرفقة: ${np} (في ملف PDF)\n`;
   t+=L.length?`\n*البنود غير المتوافقة (${L.length}):*\n`+L.map(([n,x])=>{const j=s.lj[n]||{};return `${lab(n)}- ${x}`+(R[n]?`\n   ${repTxt(R[n])}`:'')+(((s.ob||{})[n]||{}).note?`\n   الملاحظة: ${s.ob[n].note}`:'')+(j.loc?`\n   الموقع: ${j.loc}`:'')+(j.dept?`\n   القسم المسؤول: ${j.dept}`:'')+(DEC[j.dec]?`\n   قرار نائب رئيس اللجنة: ${DEC[j.dec]}`:'')}).join('\n'):'\nلا توجد بنود غير متوافقة.';
@@ -499,8 +499,9 @@ async function showPages(btn,B,label){const old=btn.textContent;btn.textContent=
   finally{btn.textContent=old;btn.removeAttribute('aria-busy')}}
 const DOCT='لجنة السلامة الأسبوعية',HOSP='نموذج فحص أسبوعي — مستشفى اليمامة';
 const dept=()=>F().title.replace('نموذج فحص ','');
-const fname=nc=>[DOCT,nc?'البنود غير المتوافقة':'',dept(),S().info['تاريخ الجولة']||today()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';
+const fname=nc=>[DOCT,nc?'البنود غير المتوافقة':'',dept(),(S().info[UNIT]||'').trim(),S().info['تاريخ الجولة']||today()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';
 async function doSave(btn,which){
+  if(!(S().info[UNIT]||'').trim()){const i=F().info.indexOf(UNIT),e=$('in'+i);msg('اكتب «'+UNIT+'» أولاً عشان يطلع اسم الموقع في الملف');if(e){e.scrollIntoView({block:'center'});e.focus()}return}
   for(const p of phList())await phGet(p.id);
   if(!DL){const f=F();await showPages(btn,which==='nc'?ncBlocks():fullBlocks(),which==='nc'?'البنود غير المتوافقة — '+f.title:f.title);return}
   const old=btn.textContent;btn.textContent='جارٍ تجهيز الملف…';btn.setAttribute('aria-busy','true');msg('');
@@ -576,7 +577,7 @@ if(LANG==='en'){const w0=waText;waText=()=>trT(w0())}
 }
 
 </script>
-<script>(()=>{const B="20261218181301";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/BUILD_ID="(\d+)"/);if(m&&m[1]!==B){let last=0;try{last=+sessionStorage.getItem('upd')||0}catch(e){}if(Date.now()-last>60000){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1])}}}catch(e){}busy=0}
-const BUILD_ID="20261218181301";setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261220155006";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/BUILD_ID="(\d+)"/);if(m&&m[1]!==B){let last=0;try{last=+sessionStorage.getItem('upd')||0}catch(e){}if(Date.now()-last>60000){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1])}}}catch(e){}busy=0}
+const BUILD_ID="20261220155006";setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
