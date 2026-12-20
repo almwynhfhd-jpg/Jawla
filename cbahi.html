@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام العمل قبل زيارة سباهي</title>
+<meta name="claude:search" content="جدول ملاحظات السلامة مع عداد تنازلي حي لكل ملاحظة يُظهر الأيام والساعات والدقائق والثواني المتبقية حتى موعد الإقفال. يمكن تصفية الملاحظات حسب الموقع وتعليم الملاحظة كمغلقة. تصميم برتقالي بخط عربي واضح، يشبه لوحة متابعة الإجراءات التصحيحية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#1c1410);--card:light-dark(#ffffff,#271c16);--ink:light-dark(#2b2118,#f6ebe2);--mu:light-dark(#7a5a44,#c7ad99);--line:light-dark(#f0d3bd,#4a3428);--or:#e8742a;--or2:light-dark(#c2541a,#ff9a52);--orb:light-dark(#fde3d0,#3a261b);--red:light-dark(#c62828,#ff6b6b);--grn:light-dark(#1f8a4c,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--or);color:#fff;padding:22px 0 26px}
+header h1{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;opacity:.92;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.next{background:rgba(255,255,255,.14);border-radius:18px;padding:16px 18px}
+.next small{display:block;font-size:14px;opacity:.95}
+.big{font-size:clamp(40px,8vw,76px);font-weight:800;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.big span{font-size:.38em;font-weight:500;opacity:.9;margin-inline-end:8px}
+.next b{font-size:15px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cnt div{background:rgba(255,255,255,.14);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.cnt strong{display:block;font-size:34px;line-height:1.1}
+.cnt span{font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.wl{margin:6px 0 18px;font-size:13px;font-weight:700;color:#b91c1c;text-align:center}
+</style>
+<header><div class="w">
+  <h1>إتمام العمل قبل زيارة سباهي</h1>
+  <p>جولة لجنة السلامة الأسبوعية 2026-12-20 · طوارئ النساء، العمليات، الأشعة · مستشفى اليمامة</p>
+  <div class="hero">
+    <div class="next" id="next"><small>أقرب موعد إقفال</small><div class="big" id="nextT">—</div><b id="nextL"></b></div>
+    <div class="cnt"><div><strong id="cOpen">0</strong><span>مفتوحة</span></div><div><strong id="cLate">0</strong><span>متأخرة</span></div><div><strong id="cDone">0</strong><span>مغلقة</span></div></div>
+  </div>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0 6px}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500}
+.bar button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.bar label{margin-inline-start:auto;display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mu);min-height:44px}
+.bar input{width:20px;height:20px;accent-color:var(--or)}
+</style>
+<div class="w"><div class="bar" role="group" aria-label="تصفية حسب الموقع" id="bar"></div></div>
+
+<style>
+main{padding-bottom:40px}
+.sec{margin:18px 0 6px;display:flex;align-items:baseline;gap:10px;border-bottom:3px solid var(--or);padding-bottom:6px}
+.sec h2{margin:0;font-size:22px;color:var(--or2)}
+.sec span{color:var(--mu);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th{background:var(--or);color:#fff;text-align:right;font-size:14px;padding:9px 8px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;font-size:15px}
+td.it i{font-style:normal;font-weight:800;color:var(--or2);margin-inline-end:6px}
+.nt{display:block;color:var(--mu);font-size:14px;margin-top:2px}
+.rk{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;white-space:nowrap}
+.r4{background:#7f1d1d}.r3{background:#c62828}.r2{background:#f29d0b;color:#3a2600}.r1{background:#1f8a4c}.r0{background:#9a8b80}
+.cd{display:inline-block;direction:ltr;background:var(--orb);color:var(--or2);border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px}
+.q{display:block;font-weight:700;margin-top:4px}
+.flag{display:block;color:var(--red);font-weight:700;font-size:13px;margin-top:3px}
+.tm{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;white-space:nowrap;color:var(--or2)}
+.tm small{display:block;direction:rtl;font-weight:500;font-size:13px;color:var(--mu)}
+.tm.late{color:var(--red)}
+.tm.done{color:var(--grn);font-size:16px}
+.cl{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap}
+.cl[aria-pressed=true]{background:var(--grn);border-color:var(--grn);color:#fff}
+tr.done td:not(.act){opacity:.55}
+.ft{color:var(--mu);font-size:13px;margin-top:18px}
+@media(max-width:760px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}.tm{text-align:start}}
+</style>
+<style>
+/* ext */.tbox{display:inline-flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px 4px;min-width:150px}.tbox .tm{text-align:center}.ex{display:block;width:100%;margin-top:6px;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--red);padding:6px 4px 4px;min-height:36px;font-size:13px;font-weight:700}.ex:disabled{opacity:.3;color:var(--mu);cursor:not-allowed}.ex:not(:disabled){animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.6}}.xt{display:inline-block;margin-top:3px;background:var(--orb);color:var(--or2);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}td b{display:block}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}.opt input{width:20px;height:20px;accent-color:var(--or)}.opt label:has(input:checked){border-color:var(--or);background:var(--orb);color:var(--or2)}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,18,10,.55)}
+.dh{background:var(--or);color:#fff;padding:14px 18px}.dh h3{margin:0;font-size:20px}.dh p{margin:4px 0 0;font-size:14px;opacity:.95}
+.db{padding:16px 18px;display:grid;gap:12px}
+.must{background:var(--orb);border:1px solid var(--line);color:var(--or2);border-radius:12px;padding:10px 12px;font-weight:700}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px dashed var(--or);border-radius:12px;color:var(--or2);font-weight:700;cursor:pointer;text-align:center;padding:8px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pv{display:flex;flex-wrap:wrap;gap:8px}.pv img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.pv span{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.db textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.dm{color:var(--mu);font-size:14px;min-height:1.2em}.dm.err{color:var(--red)}
+.df{display:flex;gap:8px;padding:0 18px 16px}.df button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.df .ok{background:var(--grn);border-color:var(--grn);color:#fff}.df .ok:disabled{opacity:.45;cursor:not-allowed}.df .rd{background:var(--red);border-color:var(--red);color:#fff}
+.ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ev a{display:inline-flex}.ev img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.ev .pdf{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;color:var(--or2);text-decoration:none}
+.nb{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><h3 id="dT">إقفال الملاحظة</h3><p id="dS"></p></div>
+  <div class="db" id="dB">
+    <div class="must">أرجو إرفاق مرفق أو صورة من الإقفال.</div>
+    <label class="pick" id="pk"><input type="file" id="fi" accept="image/*,application/pdf" multiple>📎 اختر صورة أو ملفاً يثبت الإقفال</label>
+    <div class="pv" id="pv"></div>
+    <textarea id="dn" placeholder="ملاحظة عن الإقفال (اختياري)" aria-label="ملاحظة عن الإقفال"></textarea>
+    <p class="dm" id="dm" role="status"></p>
+  </div>
+  <div class="df"><button type="button" class="ok" id="dOk" disabled>تأكيد الإقفال</button><button type="button" id="dX">إلغاء</button></div>
+</dialog>
+<dialog id="dlx" aria-labelledby="xT">
+  <div class="dh"><h3 id="xT">طلب تمديد للوقت</h3><p id="xS"></p></div>
+  <div class="db">
+    <div class="must">انتهى وقت الملاحظة ولم تُقفل بعد. اختر مدة التمديد (الحد الأعلى 3 أيام، ومرة واحدة فقط).</div>
+    <div class="opt" role="radiogroup" aria-label="مدة التمديد"><label><input type="radio" name="xd" id="xd2" value="2" checked> يومين</label><label><input type="radio" name="xd" id="xd3" value="3"> 3 أيام</label></div>
+    <textarea id="xn" placeholder="سبب التمديد (اختياري)" aria-label="سبب التمديد"></textarea>
+    <p class="dm" id="xm" role="status"></p>
+  </div>
+  <div class="df"><button type="button" class="ok" id="xOk">تأكيد التمديد</button><button type="button" id="xX">إلغاء</button></div>
+</dialog>
+<main class="w" id="list" aria-live="off"></main>
+<div class="w"><p class="ft">مدة كل ملاحظة محسوبة من الأحد 20 ديسمبر الساعة 6:27 مساءً (بتوقيت الرياض)، ويوم واحد يعني 24 ساعة. لا تُقفل الملاحظة إلا بعد إرفاق صورة أو ملف يثبت الإقفال، وبعد الإقفال أرسل صورة الإثبات لقروب لجنة السلامة على الواتساب. الرمز المعلَّم بـ * هو أقرب معيار للملاحظة.</p><p class="wl">⚠️ سوف يتم تحويل الملاحظات غير المغلقة التي ليست باستطاعة الإدارة أو القسم في مستشفى اليمامة إلى قائد مسار التجمع</p></div>
+
+<script>
+{
+const D={"items": [{"id": "0-01-72", "a": "FIRE", "s": "طوارئ النساء", "d": "قسم السلامة", "n": "72", "t": "الموقع خالٍ من مخالفات السلامة (فحم، بخور، شموع، سخانات، أجهزة كهربائية شخصية).", "o": "توجد اجهزة", "r": "3", "due": "2026-12-21", "c": "FMS.19 · FMS.26.5*", "q": "إزالة الأجهزة الكهربائية الشخصية من الموقع", "up": false, "rep": false}, {"id": "0-01-8", "a": "FIRE", "s": "طوارئ النساء", "d": "قسم السلامة", "n": "8", "t": "بطانية الحريق متوفرة في استراحة الموظفين.", "o": "لا توجد بطانية", "r": "2", "due": "2026-12-21", "c": "FMS.19*", "q": "توفير بطانية حريق في استراحة الموظفين", "up": false, "rep": false}, {"id": "2-01-8", "a": "FIRE", "s": "الأشعة", "d": "قسم السلامة", "n": "8", "t": "بطانية الحريق متوفرة في استراحة الموظفين.", "o": "لا توجد بطانية", "r": "2", "due": "2026-12-21", "c": "FMS.19*", "q": "توفير بطانية حريق في استراحة الموظفين", "up": false, "rep": false}, {"id": "0-01-10", "a": "FIRE", "s": "طوارئ النساء", "d": "قسم السلامة", "n": "10", "t": "باب صندوق الحريق يُفتح بسهولة وغير مقفل، ومحتوياته كاملة (الخرطوم، والبكرة، والفوهة/القاذف).", "o": "الصندوق لا يغلق", "r": "1", "due": "2026-12-23", "c": "FMS.22.4", "q": "إصلاح باب صندوق خراطيم الحريق", "up": false, "rep": false}, {"id": "0-02-5", "a": "SEC", "s": "طوارئ النساء", "d": "قسم الأمن", "n": "5", "t": "جميع الغرف عليها لوحات تعريفية أو أرقام.", "o": "يوجد غرفة للقسم النظافة لايوجد عليها لوحة تعريفية", "r": "2", "due": "2026-12-23", "c": "FMS.13.6*", "q": "تركيب لوحة تعريفية لغرفة النظافة", "up": false, "rep": false}, {"id": "1-02-5", "a": "SEC", "s": "العمليات", "d": "قسم الأمن", "n": "5", "t": "جميع الغرف عليها لوحات تعريفية أو أرقام.", "o": "لا يوجد لغرفة الهيد نيرس لوحة تعريفية", "r": "2", "due": "2026-12-23", "c": "FMS.13.6*", "q": "تركيب لوحة تعريفية لغرفة رئيسة التمريض", "up": false, "rep": false}, {"id": "2-02-5", "a": "SEC", "s": "الأشعة", "d": "قسم الأمن", "n": "5", "t": "جميع الغرف عليها لوحات تعريفية أو أرقام.", "o": "لايوجد لوحة تعريفية في غرفتي التبديل في الرنين المغناطيسي", "r": "2", "due": "2026-12-23", "c": "FMS.13.6*", "q": "تركيب لوحتين تعريفيتين لغرفتي التبديل في الرنين المغناطيسي", "up": false, "rep": false}, {"id": "0-01-45", "a": "HAZ", "s": "طوارئ النساء", "d": "قسم السلامة", "n": "45", "t": "دليل نشرات بيانات السلامة (SDS) وجرد المواد الخطرة محدَّثان، ويعرف الموظفون موقعهما.", "o": "تحديث الملف", "r": "2", "due": "2026-12-23", "c": "FMS.14.1 · FMS.14.2", "q": "تحديث ملف نشرات بيانات السلامة (SDS) وقائمة جرد المواد الخطرة", "up": false, "rep": false}, {"id": "1-01-45", "a": "HAZ", "s": "العمليات", "d": "قسم السلامة", "n": "45", "t": "دليل نشرات بيانات السلامة (SDS) وجرد المواد الخطرة محدَّثان، ويعرف الموظفون موقعهما.", "o": "الملف غير محدث", "r": "1", "due": "2026-12-23", "c": "FMS.14.1 · FMS.14.2", "q": "تحديث ملف نشرات بيانات السلامة (SDS) وقائمة جرد المواد الخطرة", "up": false, "rep": false}, {"id": "0-07-4", "a": "MEQ", "s": "طوارئ النساء", "d": "قسم التمريض", "n": "4", "t": "أسرّة المرضى سليمة، والحواجز الجانبية والفرامل تعمل، والسرير في أدنى وضع، وجرس النداء في متناول المريض.", "o": "سرير نقل المرضى بدون حواجز", "r": "4", "due": "2026-12-21", "c": "FMS.26.3 · FMS.25.6", "q": "سحب سرير النقل من الخدمة وإصلاحه أو استبداله", "up": false, "rep": false}, {"id": "1-07-4", "a": "MEQ", "s": "العمليات", "d": "قسم التمريض", "n": "4", "t": "أسرّة المرضى سليمة، والحواجز الجانبية والفرامل تعمل، والسرير في أدنى وضع، وجرس النداء في متناول المريض.", "o": "اسرة نقل المرضى غير امنه للنقل", "r": "4", "due": "2026-12-21", "c": "FMS.26.3 · FMS.25.6", "q": "سحب أسرّة النقل غير الآمنة من الخدمة وإصلاحها أو استبدالها", "up": false, "rep": false}, {"id": "2-07-15", "a": "MEQ", "s": "الأشعة", "d": "قسم التمريض", "n": "15", "t": "عربة الطوارئ مجهَّزة ومقفلة برقم، وفحصها اليومي موثَّق.", "o": "جهاز الاريجو سكوب لا يعمل", "r": "4", "due": "2026-12-21", "c": "FMS.25.6 · FMS.25.9", "q": "إصلاح جهاز الإريجو سكوب أو توفير بديل في عربة الطوارئ", "up": false, "rep": false}, {"id": "0-01-53", "a": "MEQ", "s": "طوارئ النساء", "d": "قسم السلامة", "n": "53", "t": "المعدات والأجهزة الكهربائية في حالة تشغيلية جيدة، وعليها ملصق الصيانة الوقائية الدورية (PPM) ساري.", "o": "توجد اجهزة لا تعمل", "r": "1", "due": "2026-12-21", "c": "FMS.26.2 · FMS.26.3", "q": "سحب الأجهزة المعطلة واستبعادها عن طريق إدارة الأصول", "up": false, "rep": false}, {"id": "1-05-3.1", "a": "UTL", "s": "العمليات", "d": "قسم صحة البيئة", "n": "3.1", "t": "بند مضاف: تشققات في الابواب والجدران والارضيات", "o": "يوجد تشققات بالحيط وكذالك السقف المستعار يوجد اثار رطوبة مياه بقرب مدخل غرفة العمليات والقسم كذلك يوجد تهوية في الباب المؤدي للنافورة . ويوجد اثار تسريب مياه في الاسقف", "r": "2", "due": "2026-12-24", "c": "FMS.37.1 · FMS.28.2*", "q": "تتبّع مصدر الرطوبة والتسريب وإصلاح الجدران والدهان", "up": false, "rep": false}, {"id": "0-03-6", "a": "UTL", "s": "طوارئ النساء", "d": "قسم الصيانة العامة", "n": "6", "t": "لا توجد تمديدات عشوائية أو أسلاك مكشوفة.", "o": "", "r": "", "due": "2026-12-21", "c": "FMS.29.1 · FMS.30.2*", "q": "إصلاح التمديدات العشوائية والأسلاك المكشوفة", "up": false, "rep": false}, {"id": "1-03-27", "a": "UTL", "s": "العمليات", "d": "قسم الصيانة العامة", "n": "27", "t": "السقف المستعار سليم وخالٍ من البقع والعيوب ومغلق بالكامل.", "o": "", "r": "", "due": "2026-12-24", "c": "FMS.37.1 · FMS.29.1*", "q": "إصلاح مصدر التسريب واستبدال بلاط السقف المتضرر", "up": false, "rep": true}, {"id": "0-07-3", "a": "SAF", "s": "طوارئ النساء", "d": "قسم التمريض", "n": "3", "t": "حمامات المرضى بأسطح مانعة للانزلاق ومقابض، ويمكن فتحها من الخارج إذا قُفلت من الداخل.", "o": "عدم وجود master key", "r": "3", "due": "2026-12-21", "c": "FMS.1.1*", "q": "توفير المفتاح الماستر لحمامات المرضى", "up": false, "rep": false}, {"id": "0-05-18.1", "a": "SAF", "s": "طوارئ النساء", "d": "قسم صحة البيئة", "n": "18.1", "t": "بند مضاف: وجود تشققات وشروخ في الجداران والارضيات", "o": "وجود تشققات في الجداران والارضيات طوارئ النساء", "r": "1", "due": "2026-12-27", "c": "FMS.1.3*", "q": "إصلاح التشققات في الجدران والأرضيات", "up": false, "rep": false}, {"id": "1-03-26", "a": "SAF", "s": "العمليات", "d": "قسم الصيانة العامة", "n": "26", "t": "الجدران سليمة وخالية من التشققات، والدهانات سليمة وخالية من التآكل.", "o": "", "r": "", "due": "2026-12-27", "c": "FMS.1.3*", "q": "إصلاح الجدران والدهانات", "up": false, "rep": true}, {"id": "1-03-28", "a": "SAF", "s": "العمليات", "d": "قسم الصيانة العامة", "n": "28", "t": "الأبواب سليمة (المقابض، اللسان، القلب) وتُفتح وتُغلق بسهولة.", "o": "", "r": "", "due": "2026-12-24", "c": "FMS.1.3*", "q": "إصلاح الأبواب (المقابض واللسان والقلب)", "up": false, "rep": false}, {"id": "0-06-30", "a": "OTH", "s": "طوارئ النساء", "d": "قسم مكافحة العدوى", "n": "30", "t": "سجلات تطعيم موظفي القسم (الإنفلونزا، التهاب الكبد ب) محدَّثة.", "o": "لا يتوفر طلب تحاليل للموظفين - لا تتوفر بعض المحاليل بالمختبر", "r": "4", "due": "2026-12-24", "c": "IPC.36", "q": "استكمال تحاليل وسجلات تطعيم الموظفين بالتنسيق مع المختبر والصحة المهنية", "up": false, "rep": false}, {"id": "1-06-30", "a": "OTH", "s": "العمليات", "d": "قسم مكافحة العدوى", "n": "30", "t": "سجلات تطعيم موظفي القسم (الإنفلونزا، التهاب الكبد ب) محدَّثة.", "o": "", "r": "4", "due": "2026-12-24", "c": "IPC.36", "q": "استكمال تحاليل وسجلات تطعيم الموظفين بالتنسيق مع المختبر والصحة المهنية", "up": false, "rep": false}, {"id": "2-06-30", "a": "OTH", "s": "الأشعة", "d": "قسم مكافحة العدوى", "n": "30", "t": "سجلات تطعيم موظفي القسم (الإنفلونزا، التهاب الكبد ب) محدَّثة.", "o": "لا يتوفر طلب تحاليل للموظفين - لا تتوفر بعضالمحاليل بالمختبر", "r": "4", "due": "2026-12-24", "c": "IPC.36", "q": "استكمال تحاليل وسجلات تطعيم الموظفين بالتنسيق مع المختبر والصحة المهنية", "up": false, "rep": false}, {"id": "1-07-13", "a": "OTH", "s": "العمليات", "d": "قسم التمريض", "n": "13", "t": "المحاليل والحقن المحضَّرة معلَّمة باسم المريض والدواء ووقت التحضير.", "o": "لا يوجد للمريضة بيانات", "r": "3", "due": "2026-12-21", "c": "MM.32.1 · MM.32.4", "q": "تعليم المحاليل والحقن المحضّرة باسم المريض والدواء ووقت التحضير", "up": false, "rep": false}], "areas": [["FIRE", "السلامة من الحريق", "Fire Safety"], ["SEC", "الأمن", "Security"], ["HAZ", "المواد الخطرة", "Hazardous Materials"], ["MEQ", "الأجهزة والمعدات الطبية", "Medical Equipment"], ["UTL", "أنظمة المرافق", "Utility Systems"], ["SAF", "سلامة المبنى والبيئة", "Safety"], ["OTH", "تخص فصولاً أخرى — للإحالة", "Other chapters"]]};
+const RISK={4:'شديدة',3:'عالية',2:'متوسطة',1:'منخفضة'};
+const DAYS={'2026-12-21':'الاثنين 21 ديسمبر · 6:27 م','2026-12-23':'الأربعاء 23 ديسمبر','2026-12-24':'الخميس 24 ديسمبر','2026-12-27':'الأحد 27 ديسمبر','2027-01-19':'الثلاثاء 19 يناير'};
+const LKEY='cbahi-closures-v2';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const end=d=>Date.parse(d+(d==='2026-12-21'?'T18:27:00':'T18:00:00')+'+03:00');
+let EXT={};
+const T0=Date.parse('2026-12-20T18:27:00+03:00'),NDAYS={"0-01-72": 1, "0-01-8": 1, "2-01-8": 1, "0-01-10": 1, "0-02-5": 2, "1-02-5": 2, "2-02-5": 2, "0-01-45": 1, "1-01-45": 1, "0-07-4": 3, "1-07-4": 4, "2-07-15": 3, "0-01-53": 2, "1-05-3.1": 4, "0-03-6": 2, "1-03-27": 2, "0-07-3": 1, "0-05-18.1": 3, "1-03-26": 6, "1-03-28": 3, "0-06-30": 4, "1-06-30": 4, "2-06-30": 4, "1-07-13": 4};
+const base=x=>NDAYS[x.id]?T0+NDAYS[x.id]*864e5:end(x.due);
+const due=x=>base(x)+((EXT[x.id]&&EXT[x.id].days)||0)*864e5;
+const hm=ms=>new Date(ms).toLocaleTimeString('ar-u-nu-latn',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'});
+const dl=ms=>new Date(ms).toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Riyadh'})+' · '+hm(ms);
+const durL=n=>n===1?'يوم واحد':n===2?'يومان':n+' أيام';
+const dayL=ms=>new Date(ms).toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Riyadh'});
+const FIXED={closed:{},ext:{}};
+let closed={...FIXED.closed},DB=null,AS=null,local=true;try{Object.assign(closed,JSON.parse(localStorage.getItem(LKEY)||'{}'));EXT={...FIXED.ext,...JSON.parse(localStorage.getItem('cbahi-ext-v1')||'{}')}}catch(e){}
+let shareFiles=[],shareText='';
+const waOpen=t=>{location.href='https://wa.me/?text='+encodeURIComponent(t)};
+let site='',hide=false;
+const SITES=['طوارئ النساء','العمليات','الأشعة'];
+const bar=document.getElementById('bar');
+bar.innerHTML=['',...SITES].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===site}">${s||'كل المواقع'}</button>`).join('')+`<label><input type="checkbox" id="hide"> إخفاء المغلقة</label>`;
+const pad=n=>String(n).padStart(2,'0');
+function fmt(ms){const a=Math.abs(ms),d=Math.floor(a/864e5),h=Math.floor(a%864e5/36e5),m=Math.floor(a%36e5/6e4),s=Math.floor(a%6e4/1e3);return {d,txt:`${pad(h)}:${pad(m)}:${pad(s)}`}}
+function draw(){
+  const list=document.getElementById('list');
+  list.innerHTML=D.areas.map(([a,l,en])=>{const rows=D.items.filter(x=>x.a===a&&(!site||x.s===site)&&!(hide&&closed[x.id]));if(!rows.length)return '';
+    return `<div class="sec"><h2>${esc(l)}</h2><span>${esc(en)} · ${rows.length} ملاحظات</span></div>
+    <table class="stack"><thead><tr><th>الموقع والقسم</th><th>البند والملاحظة</th><th>الخطورة</th><th>رمز المعيار والمطلوب</th><th>الموعد</th><th>الوقت المتبقي</th><th>الإقفال</th></tr></thead><tbody>${rows.map(x=>`
+    <tr data-id="${esc(x.id)}" class="${closed[x.id]?'done':''}"><td><b>${esc(x.s)}</b><span class="nt">${esc(x.d)}</span></td>
+    <td class="it"><i>${esc(x.n)}</i>${esc(x.t)}${x.o?`<span class="nt">${esc(x.o)}</span>`:''}${x.up?'<span class="flag">مرفوعة للجنة السلامة العليا</span>':''}${x.rep?'<span class="flag">تكرار — المرة 2</span>':''}</td>
+    <td>${x.r?`<span class="rk r${esc(x.r)}">${esc(x.r)} — ${RISK[x.r]}</span>`:'<span class="rk r0">لم تُحدَّد</span>'}</td>
+    <td><span class="cd">${esc(x.c)}</span><span class="q">${esc(x.q)}</span></td>
+    <td>${EXT[x.id]?`<s class="nb">${esc(dl(base(x)))}</s><b>${esc(dl(due(x)))}</b><span class="xt">مُمدَّدة ${EXT[x.id].days===2?'يومين':'3 أيام'}</span>`:`<b>${esc(dl(base(x)))}</b><span class="nb">المدة: ${durL(NDAYS[x.id])}</span>`}</td>
+    <td><div class="tbox"><div class="tm"></div>${closed[x.id]?'':EXT[x.id]?(EXT[x.id].note?`<span class="nb">سبب التمديد: ${esc(EXT[x.id].note)}</span>`:''):`<button type="button" class="ex" data-e="${esc(x.id)}" disabled title="يتاح بعد انتهاء الوقت">⏱ طلب تمديد</button>`}</div></td>
+    <td class="act"><button type="button" class="cl" data-c="${esc(x.id)}" aria-pressed="${!!closed[x.id]}">${closed[x.id]?'✓ مغلقة':'تم الإقفال'}</button>${closed[x.id]?evid(closed[x.id]):''}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p>لا توجد ملاحظات بهذا الاختيار.</p>';
+  tick()}
+function tick(){
+  const now=Date.now();
+  document.querySelectorAll('tr[data-id]').forEach(tr=>{const el=tr.querySelector('.tm'),id=tr.dataset.id;
+    if(closed[id]){el.className='tm done';el.textContent='مغلقة';return}
+    const x=D.items.find(i=>i.id===id),left=due(x)-now,f=fmt(left);const eb=tr.querySelector('.ex');if(eb)eb.disabled=left>=0;
+    el.className='tm'+(left<0?' late':'');
+    el.innerHTML=`${f.d?(f.d===1?'يوم ':f.d===2?'يومان ':f.d+' أيام '):''}<bdi dir="ltr">${f.txt}</bdi><small>${left<0?(EXT[id]?'متأخرة بعد التمديد':'انتهى الوقت — متأخرة'):(EXT[id]?'متبقٍ بعد التمديد':'متبقٍ')}</small>`});
+  const open=D.items.filter(x=>!closed[x.id]),late=open.filter(x=>due(x)<now);
+  document.getElementById('cOpen').textContent=open.length;document.getElementById('cLate').textContent=late.length;document.getElementById('cDone').textContent=D.items.length-open.length;
+  const fut=open.map(due).filter(t=>t>=now).sort((a,b)=>a-b)[0];
+  if(fut){const f=fmt(fut-now),n=open.filter(x=>due(x)===fut).length;
+    document.getElementById('nextT').innerHTML=(f.d?`${f.d}<span> ${f.d===1?'يوم':f.d===2?'يومان':'أيام'}</span>`:'')+`<bdi dir="ltr">${f.txt}</bdi>`;
+    document.getElementById('nextL').textContent=`${dl(fut)} — ${n} ملاحظات مفتوحة`}
+  else{document.getElementById('nextT').textContent=late.length?'متأخرة':'تمت';document.getElementById('nextL').textContent=late.length?`${late.length} ملاحظات تجاوزت موعدها`:'كل الملاحظات مغلقة'}}
+bar.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;site=b.dataset.s;bar.querySelectorAll('button[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('hide').addEventListener('change',e=>{hide=e.target.checked;draw()});
+function evid(c){const f=(c.files||[]).map(x=>{const u=x.data||('/_blob/'+encodeURIComponent(x.id));return /^image\//.test(x.type)?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.name||'صورة الإقفال')}"></a>`:`<a class="pdf" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.name||'مرفق')}</a>`}).join('');
+  const d=c.ts?new Date(c.ts):null;return `<div class="ev">${f}</div>${d?`<span class="nb">${d.toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})} ${d.toLocaleTimeString('ar-u-nu-latn',{hour:'numeric',minute:'2-digit'})}</span>`:''}${c.note?`<span class="nb">${esc(c.note)}</span>`:''}`}
+const dlg=document.getElementById('dlg'),fi=document.getElementById('fi'),pv=document.getElementById('pv'),dm=document.getElementById('dm'),dOk=document.getElementById('dOk'),dn=document.getElementById('dn');
+let cur=null,picked=[],reopen=false;
+function openDlg(id){cur=id;picked=[];reopen=!!closed[id];fi.value='';pv.innerHTML='';dn.value='';dm.textContent='';dm.className='dm';
+  const x=D.items.find(i=>i.id===id);document.getElementById('dS').textContent=`${x.s} · ${x.d} · ${x.q}`;
+  const body=document.getElementById('dB');
+  if(reopen){document.getElementById('dT').textContent='ملاحظة مغلقة';body.querySelector('.must').hidden=true;document.getElementById('pk').hidden=true;dn.hidden=true;pv.innerHTML=evid(closed[id]);dOk.textContent='إعادة فتح الملاحظة';dOk.className='rd';dOk.disabled=false}
+  else{document.getElementById('dT').textContent='إقفال الملاحظة';body.querySelector('.must').hidden=false;document.getElementById('pk').hidden=false;dn.hidden=false;dOk.textContent='تأكيد الإقفال';dOk.className='ok';dOk.disabled=true}
+  dlg.showModal()}
+fi.addEventListener('change',()=>{picked=[...fi.files];pv.innerHTML=picked.map((f,i)=>/^image\//.test(f.type)?`<img data-i="${i}" alt="${esc(f.name)}">`:`<span>${esc(f.name)}</span>`).join('');
+  pv.querySelectorAll('img').forEach(im=>{im.src=URL.createObjectURL(picked[+im.dataset.i])});dOk.disabled=!picked.length;dm.textContent=picked.length?'':'';});
+function shrink(f,max,q){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>ok(b||f),'image/jpeg',q)};im.onerror=()=>ok(f);im.src=URL.createObjectURL(f)})}
+const toData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+dOk.addEventListener('click',async()=>{const id=cur;if(!id)return;
+  if(dOk.dataset.share==='1'){delete dOk.dataset.share;try{if(navigator.canShare&&navigator.canShare({files:shareFiles}))await navigator.share({files:shareFiles,text:shareText});else waOpen(shareText)}catch(e){}dlg.close();return}
+  dOk.disabled=true;
+  try{
+    if(reopen){if(dOk.dataset.sure!=='1'){dOk.dataset.sure='1';dOk.textContent='اضغط مرة ثانية للتأكيد';dOk.disabled=false;return}
+      delete dOk.dataset.sure;if(DB&&!local)await DB.doc('closures/'+id).delete();delete closed[id];saveLocal();dlg.close();draw();return}
+    if(!picked.length){dm.textContent='أرجو إرفاق مرفق أو صورة من الإقفال.';dm.className='dm err';return}
+    const files=[];let n=0;
+    for(const f of picked){n++;dm.className='dm';dm.textContent=`جارٍ رفع المرفق ${n} من ${picked.length}…`;
+      const img=/^image\//.test(f.type),blob=img?await shrink(f,1600,.85):f,type=img?'image/jpeg':(f.type||'application/pdf');
+      if(AS&&!local){const r=await AS.upload(new Blob([blob],{type}));files.push({id:r.id,name:f.name,type})}
+      else files.push({data:await toData(img?await shrink(f,500,.7):blob),name:f.name,type})}
+    const rec={ts:Date.now(),files,note:dn.value.trim()};
+    if(DB&&!local)await DB.doc('closures/'+id).set(rec);
+    closed[id]=rec;saveLocal();draw();
+    if(local){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
+      shareFiles=[];for(const f of picked){const img=/^image\//.test(f.type);shareFiles.push(img?new File([await shrink(f,1600,.85)],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):f)}
+      dm.className='dm';dm.textContent='تم الإقفال ✓ — أرسل الصورة لقروب لجنة السلامة على الواتساب.';
+      document.getElementById('pk').hidden=true;dn.hidden=true;dOk.dataset.share='1';dOk.textContent='📤 إرسال الإثبات عبر واتساب';dOk.disabled=false;return}
+    dlg.close()}
+  catch(e){dm.className='dm err';dm.textContent=e&&e.code==='quota_exceeded'?'امتلأت مساحة الحفظ، لم يُحفظ الإقفال.':'تعذّر الحفظ، حاول مرة أخرى.';dOk.disabled=false}});
+document.getElementById('dX').addEventListener('click',()=>{delete dOk.dataset.sure;dlg.close()});
+function saveLocal(){if(!local)return;try{localStorage.setItem(LKEY,JSON.stringify(closed))}catch(x){}}
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.cl');if(b){openDlg(b.dataset.c);return}const x=e.target.closest('.ex');if(x&&!x.disabled)openExt(x.dataset.e)});
+const dlx=document.getElementById('dlx'),xm=document.getElementById('xm');let xcur=null;
+function openExt(id){xcur=id;const x=D.items.find(i=>i.id===id);document.getElementById('xS').textContent=`${x.s} · ${x.d} · ${x.q}`;document.getElementById('xd2').checked=true;document.getElementById('xn').value='';xm.textContent='';xm.className='dm';document.getElementById('xOk').disabled=false;dlx.showModal()}
+document.getElementById('xX').addEventListener('click',()=>dlx.close());
+document.getElementById('xOk').addEventListener('click',async e=>{const b=e.currentTarget,id=xcur;if(!id||EXT[id])return dlx.close();b.disabled=true;
+  const rec={days:document.getElementById('xd3').checked?3:2,ts:Date.now(),note:document.getElementById('xn').value.trim()};
+  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
+  catch(err){xm.className='dm err';xm.textContent='تعذّر حفظ التمديد، حاول مرة أخرى.';b.disabled=false}});
+(async()=>{try{[DB,AS]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('assets')])}catch(e){}
+  if(!DB||!AS)return;local=false;
+  closed={};EXT={};draw();
+  const t=setTimeout(()=>{document.querySelector('.ft').textContent='تعذّر الوصول لبيانات الإقفال حالياً — قد تكون غير محدّثة.'},10000);
+  DB.collection('closures').onSnapshot(q=>{if(!q.metadata.fromCache)clearTimeout(t);const m={};q.docs.forEach(d=>{m[d.id]=d.data()});closed=m;draw()},()=>{clearTimeout(t)});
+  DB.collection('extensions').onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});EXT=m;draw()},()=>{})})();
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.items.map(x=>({'الموقع':x.s,'القسم':x.d,'البند':x.n+' '+x.t,'الملاحظة':x.o,'الخطورة':x.r,'رمز المعيار':x.c,'المطلوب':x.q,'الموعد':dl(due(x)),'التمديد':EXT[x.id]?EXT[x.id].days+' أيام':'','الحالة':closed[x.id]?'مغلقة':'مفتوحة','ملاحظة الإقفال':closed[x.id]?.note||''}))));
+draw();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
