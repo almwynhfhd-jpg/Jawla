@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة الجولة الأسبوعية</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--navy:#1d3f6e;--ink:#1f2a37;--mu:#6b7785;--line:#dde3ea;--bg:#f4f6f9;--ok:#167a3e;--okb:#eaf6ef;--okl:#bfe3cc;--wip:#9a6400;--wipb:#fff6e5;--wipl:#f3d79a;--no:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:15px}
+header{background:var(--navy);color:#fff;padding:18px 16px 16px;padding-top:max(18px,env(safe-area-inset-top))}
+header small{opacity:.8;font-size:13px}
+header h1{margin:4px 0 12px;font-size:21px}
+.bar{display:flex;gap:8px;align-items:center}
+.bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:0;font:inherit;font-size:15px}
+.bar button{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:inherit;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:14px 12px 60px}
+#st{color:var(--mu);font-size:13px;margin:0 4px 12px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:22px;color:var(--navy)}
+.sum span{font-size:12px;color:var(--mu)}
+.site{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh h2{margin:0;font-size:18px;flex:1}
+.sh .cnt{font-size:13px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.d{border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;background:#f7f8fa;font:inherit;color:inherit;cursor:pointer;min-height:58px}
+.d b{display:block;font-size:12px;font-weight:700;line-height:1.3}
+.d span{display:block;font-size:12px;margin-top:3px;color:var(--mu)}
+.d.ok{background:var(--okb);border-color:var(--okl)}.d.ok span{color:var(--ok);font-weight:700}
+.d.wip{background:var(--wipb);border-color:var(--wipl)}.d.wip span{color:var(--wip);font-weight:700}
+.d .n{color:var(--no);font-weight:700}
+.rep{display:block;margin-top:10px;text-align:center;padding:11px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700}
+.rep.off{background:#c8d0da;pointer-events:none}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;color:var(--mu)}
+#gate{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+#gate h2{margin:0 0 6px;font-size:18px}
+#gate p{margin:0 0 12px;color:var(--mu);font-size:14px}
+#gate input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin-bottom:10px;direction:ltr;text-align:center}
+#gate button,.sheet button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet>div{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet .sub{color:var(--mu);font-size:13px;margin-bottom:12px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 14px;font-size:14px}
+.sheet dt{color:var(--mu)}.sheet dd{margin:0;font-weight:500}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <small>لجنة السلامة الأسبوعية — مستشفى اليمامة</small>
+  <h1>متابعة الجولة</h1>
+  <div class="bar"><input type="date" id="dt" aria-label="تاريخ الجولة"><button type="button" id="rf">تحديث</button></div>
+</header>
+<main>
+  <section id="gate" hidden>
+    <h2>رمز المتابعة</h2>
+    <p>اكتب رمز المتابعة مرة وحدة على هذا الجوال.</p>
+    <input id="rk" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="رمز المتابعة">
+    <button type="button" id="rkGo">دخول</button>
+    <p id="rkMsg" role="status" style="margin-top:10px"></p>
+  </section>
+  <section id="app" hidden>
+    <p id="st" role="status"></p>
+    <div class="sum" id="sum"></div>
+    <div id="sites"></div>
+  </section>
+</main>
+<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><div>
+  <h3 id="shT"></h3><div class="sub" id="shS"></div><dl id="shL"></dl>
+  <button type="button" id="shX">إغلاق</button>
+</div></div>
+<script>
+(()=>{
+const DEPTS=[['01','السلامة'],['02','الأمن'],['03','الصيانة العامة'],['04','النظافة'],['05','صحة البيئة'],['06','مكافحة العدوى'],['07','التمريض'],['08','الهندسة الطبية']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=x=>String(x||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ء/g,'').replace(/ة/g,'ه').replace(/^قسم\s+/,'').replace(/\s+/g,' ').trim();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tm=t=>{const d=new Date(t);if(isNaN(d))return '';let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),p=h<12?'ص':'م';h=h%12||12;return h+':'+m+' '+p};
+const C=window.JAWLA||{};let KEY='';try{KEY=localStorage.getItem('jawla-readkey')||''}catch(e){}
+let ROWS=[],BY={},timer=null;
+$('dt').value=today();
+async function get(q){const r=await fetch(C.url+'?key='+encodeURIComponent(KEY)+q);return r.json()}
+function showGate(m){$('gate').hidden=false;$('app').hidden=true;$('rkMsg').textContent=m||''}
+async function load(){
+  if(!C.url){showGate('الربط غير مفعّل بعد');return}
+  if(!KEY){showGate();return}
+  $('gate').hidden=true;$('app').hidden=false;$('st').textContent='جارٍ التحديث…';
+  try{const r=await get('&kind=committee&date='+encodeURIComponent($('dt').value));
+    if(!r.ok){if(r.err==='key'){try{localStorage.removeItem('jawla-readkey')}catch(e){}KEY='';showGate('الرمز غير صحيح')}else $('st').textContent='تعذّر جلب البيانات';return}
+    ROWS=r.rows||[];draw();$('st').textContent='آخر تحديث: '+tm(Date.now())}
+  catch(e){$('st').textContent='تعذّر الاتصال — تأكد من الإنترنت'}}
+function draw(){
+  BY={};const names={};
+  ROWS.forEach(x=>{const k=norm(x.site);if(!k)return;(names[k]=names[k]||{})[x.site]=(names[k][x.site]||0)+1;
+    const s=BY[k]=BY[k]||{};if(!s[x.form]||String(x.ts)>String(s[x.form].ts))s[x.form]=x});
+  const keys=Object.keys(BY).sort((a,b)=>Object.keys(BY[b]).length-Object.keys(BY[a]).length||a.localeCompare(b,'ar'));
+  let done=0,tot=0;keys.forEach(k=>DEPTS.forEach(([f])=>{tot++;if(BY[k][f]&&BY[k][f].status==='مكتمل')done++}));
+  $('sum').innerHTML=`<div><b>${keys.length}</b><span>المواقع</span></div><div><b>${done}</b><span>أقسام مكتملة</span></div><div><b>${tot-done}</b><span>أقسام باقية</span></div>`;
+  if(!keys.length){$('sites').innerHTML='<div class="empty">ما فيه نماذج لهذا التاريخ للحين.</div>';return}
+  $('sites').innerHTML=keys.map(k=>{const s=BY[k],label=Object.entries(names[k]).sort((a,b)=>b[1]-a[1])[0][0],n=DEPTS.filter(([f])=>s[f]).length;
+    return `<article class="site"><div class="sh"><h2>${esc(label)}</h2><span class="cnt">${n} من ${DEPTS.length} أقسام</span></div><div class="grid">${DEPTS.map(([f,l])=>{const x=s[f];
+      const cls=x?(x.status==='مكتمل'?'ok':'wip'):'';const st=x?(x.status==='مكتمل'?`${x.pct}%${x.N?` · <i class="n">${x.N}</i>`:''}`:`${x.done}/${x.all}`):'—';
+      return `<button type="button" class="d ${cls}" data-k="${esc(k)}" data-f="${f}" aria-label="${esc(l)}"><b>${esc(l)}</b><span>${st}</span></button>`}).join('')}</div>
+      <a class="rep${n?'':' off'}" href="report.html?site=${encodeURIComponent(label)}&date=${encodeURIComponent($('dt').value)}">تقرير الموقع</a></article>`}).join('')}
+$('sites').onclick=e=>{const b=e.target.closest('.d');if(!b)return;const x=(BY[b.dataset.k]||{})[b.dataset.f],l=DEPTS.find(d=>d[0]===b.dataset.f)[1];
+  $('shT').textContent='قسم '+l;$('shS').textContent=x?x.site:'';
+  $('shL').innerHTML=x?[['الحالة',x.status==='مكتمل'?'مكتمل':'جارٍ التعبئة'],['المعبّأ',x.done+' من '+x.all+' بند'],['متوافق',x.C],['غير متوافق',x.N],['لا ينطبق',x.X],['نسبة الالتزام',x.pct+'%'],['المعبّئ',x.who||'—'],['مسؤول الجولة',x.lead||'—'],['آخر تحديث',tm(x.ts)]].map(([a,v])=>`<dt>${a}</dt><dd>${esc(v)}</dd>`).join(''):'<dt>الحالة</dt><dd>لم يُعبَّأ بعد</dd>';
+  $('sh').classList.add('on');$('shX').focus()};
+$('shX').onclick=()=>$('sh').classList.remove('on');
+$('sh').onclick=e=>{if(e.target===$('sh'))$('sh').classList.remove('on')};
+$('rkGo').onclick=()=>{KEY=$('rk').value.trim();if(!KEY)return;try{localStorage.setItem('jawla-readkey',KEY)}catch(e){}load()};
+$('rk').onkeydown=e=>{if(e.key==='Enter')$('rkGo').click()};
+$('rf').onclick=load;$('dt').onchange=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+timer=setInterval(()=>{if(!document.hidden&&KEY)load()},60000);
+load();
+})();
+</script>
+</body>
+</html>
