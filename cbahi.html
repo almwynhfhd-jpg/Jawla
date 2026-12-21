@@ -145,14 +145,22 @@ const dl=ms=>new Date(ms).toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:
 const durL=n=>n===1?'يوم واحد':n===2?'يومان':n+' أيام';
 const dayL=ms=>new Date(ms).toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Riyadh'});
 const FIXED={closed:{},ext:{}};
+let L0={},X0={};try{L0=JSON.parse(localStorage.getItem(LKEY)||'{}');X0=JSON.parse(localStorage.getItem('cbahi-ext-v1')||'{}')}catch(e){}
 let closed={...FIXED.closed},DB=null,AS=null,local=true;try{Object.assign(closed,JSON.parse(localStorage.getItem(LKEY)||'{}'));EXT={...FIXED.ext,...JSON.parse(localStorage.getItem('cbahi-ext-v1')||'{}')}}catch(e){}
 let shareFiles=[],shareText='';
 const waOpen=t=>{};
 const CFG=Object.assign({url:'https://script.google.com/macros/s/AKfycbwmeZ88RP-i4YjKYEc4YFXnWLnen1Nm-0WvTtbP67uWlQAofggmMOoQAP64lo8JB1HRgg/exec',wkey:'ZWByt3FJrQwX'},window.JAWLA&&window.JAWLA.url?window.JAWLA:{}),RURL=CFG.url,remote=true;
 async function rPost(o){await fetch(RURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.wkey,kind:'cbahi',date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'}),site:'',form:'',dept:'',who:'',lead:'',done:'',all:'',C:'',N:'',X:'',pct:''},o))})}
+let MIG=false;
+async function migrate(c,x){if(MIG)return;MIG=true;let n=0;
+  for(const id in L0){if(c[id]||!D.items.some(i=>i.id===id))continue;const rec=L0[id]||{},ph=[];(rec.files||[]).forEach((f,i)=>{if(f.data&&/^data:image/.test(f.data)){const pid='cb-'+id.replace(/[^\w-]/g,'_')+'-'+(rec.ts||0)+'-'+i;ph.push({id:pid,data:f.data});f.ph=pid}});
+    try{await rPost({rid:'cl-'+id,status:'closed',data:rec,photos:ph});c[id]=rec;n++}catch(e){}}
+  for(const id in X0){if(x[id]||!D.items.some(i=>i.id===id))continue;try{await rPost({rid:'ex-'+id,status:'ext',data:X0[id]});x[id]=X0[id];n++}catch(e){}}
+  return n}
 async function rPull(){if(!remote)return;try{const r=await fetch(RURL+'?key='+encodeURIComponent(CFG.wkey)+'&kind=cbahi&full=1',{cache:'no-store'});const j=await r.json();if(!j.ok)return;
   const c={},x={};for(const w of j.rows||[]){let d={};try{d=JSON.parse(w.data||'{}')}catch(e){}const id=String(w.rid).slice(3);
     if(w.rid.startsWith('cl-')&&w.status==='closed')c[id]=d;if(w.rid.startsWith('ex-')&&w.status==='ext')x[id]=d}
+  await migrate(c,x);
   closed=Object.assign({},FIXED.closed,c);EXT=Object.assign({},FIXED.ext,x);try{localStorage.setItem(LKEY,JSON.stringify(closed));localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(e){}draw()}catch(e){}}
 if(!remote&&/; wv\)|WhatsApp|FBAN|FBAV|Instagram|Snapchat|Line\//i.test(navigator.userAgent)||(!remote&&/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)))document.getElementById('iab').hidden=false;
 let site='',hide=false;
@@ -247,7 +255,7 @@ document.getElementById('xOk').addEventListener('click',async e=>{const b=e.curr
   DB.collection('extensions').onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});EXT=m;draw()},()=>{})})();
 addEventListener('claude:export',e=>e.detail.setRows('#list',D.items.map(x=>({'الموقع':x.s,'القسم':x.d,'البند':x.n+' '+x.t,'الملاحظة':x.o,'الخطورة':x.r,'رمز المعيار':x.c,'المطلوب':x.q,'الموعد':dl(due(x)),'التمديد':EXT[x.id]?EXT[x.id].days+' أيام':'','الحالة':closed[x.id]?'مغلقة':'مفتوحة','ملاحظة الإقفال':closed[x.id]?.note||''}))));
 draw();setInterval(tick,1000);
-const BUILD='b1797869508';setInterval(()=>{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('const BUILD=')&&!t.includes("const BUILD='"+BUILD+"'"))location.replace(location.pathname+'?v='+Date.now())}).catch(()=>{})},60000);if(remote){rPull();setInterval(rPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rPull()})}
+const BUILD='b1797869731';setInterval(()=>{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('const BUILD=')&&!t.includes("const BUILD='"+BUILD+"'"))location.replace(location.pathname+'?v='+Date.now())}).catch(()=>{})},60000);if(remote){rPull();setInterval(rPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rPull()})}
 }
 </script>
 </body>
