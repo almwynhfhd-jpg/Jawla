@@ -18,6 +18,8 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .iab{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fde68a;color:#5b3a00;font-weight:700;font-size:15px}
 .sv{display:block;font-size:12px;color:var(--mu);margin-top:4px}
+
+.cl .hint{display:block;font-size:11px;font-weight:500;opacity:.75;margin-top:2px}
 </style>
 <script src="config.js?v=4"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -170,7 +172,7 @@ function draw(){
     <td><span class="cd">${esc(x.c)}</span><span class="q">${esc(x.q)}</span></td>
     <td>${EXT[x.id]?`<s class="nb">${esc(dl(base(x)))}</s><b>${esc(dl(due(x)))}</b><span class="xt">مُمدَّدة ${EXT[x.id].days===2?'يومين':'3 أيام'}</span>`:`<b>${esc(dl(base(x)))}</b><span class="nb">المدة: ${durL(NDAYS[x.id])}</span>`}</td>
     <td><div class="tbox"><div class="tm"></div>${closed[x.id]?'':EXT[x.id]?(EXT[x.id].note?`<span class="nb">سبب التمديد: ${esc(EXT[x.id].note)}</span>`:''):`<button type="button" class="ex" data-e="${esc(x.id)}" disabled title="يتاح بعد انتهاء الوقت">⏱ طلب تمديد</button>`}</div></td>
-    <td class="act"><button type="button" class="cl" data-c="${esc(x.id)}" aria-pressed="${!!closed[x.id]}">${closed[x.id]?'✓ مغلقة':'تم الإقفال'}</button>${closed[x.id]?evid(closed[x.id]):''}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p>لا توجد ملاحظات بهذا الاختيار.</p>';
+    <td class="act"><button type="button" class="cl" data-c="${esc(x.id)}" aria-pressed="${!!closed[x.id]}">${closed[x.id]?'✓ تم الإقفال':'لا زالت مفتوحة<small class="hint">اضغط للإقفال</small>'}</button>${closed[x.id]?evid(closed[x.id]):''}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p>لا توجد ملاحظات بهذا الاختيار.</p>';
   tick()}
 function tick(){
   const now=Date.now();
