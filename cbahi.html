@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer}
 .iab{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fde68a;color:#5b3a00;font-weight:700;font-size:15px}
 .sv{display:block;font-size:12px;color:var(--mu);margin-top:4px}
 </style>
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -145,8 +145,8 @@ const dayL=ms=>new Date(ms).toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekda
 const FIXED={closed:{},ext:{}};
 let closed={...FIXED.closed},DB=null,AS=null,local=true;try{Object.assign(closed,JSON.parse(localStorage.getItem(LKEY)||'{}'));EXT={...FIXED.ext,...JSON.parse(localStorage.getItem('cbahi-ext-v1')||'{}')}}catch(e){}
 let shareFiles=[],shareText='';
-const waOpen=t=>{location.href='https://wa.me/?text='+encodeURIComponent(t)};
-const CFG=window.JAWLA||{},RURL=CFG.url||'',remote=!!RURL;
+const waOpen=t=>{};
+const CFG=Object.assign({url:'https://script.google.com/macros/s/AKfycbwmeZ88RP-i4YjKYEc4YFXnWLnen1Nm-0WvTtbP67uWlQAofggmMOoQAP64lo8JB1HRgg/exec',wkey:'ZWByt3FJrQwX'},window.JAWLA&&window.JAWLA.url?window.JAWLA:{}),RURL=CFG.url,remote=true;
 async function rPost(o){await fetch(RURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.wkey,kind:'cbahi',date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'}),site:'',form:'',dept:'',who:'',lead:'',done:'',all:'',C:'',N:'',X:'',pct:''},o))})}
 async function rPull(){if(!remote)return;try{const r=await fetch(RURL+'?key='+encodeURIComponent(CFG.wkey)+'&kind=cbahi&full=1',{cache:'no-store'});const j=await r.json();if(!j.ok)return;
   const c={},x={};for(const w of j.rows||[]){let d={};try{d=JSON.parse(w.data||'{}')}catch(e){}const id=String(w.rid).slice(3);
@@ -221,7 +221,7 @@ dOk.addEventListener('click',async()=>{const id=cur;if(!id)return;
       for(let k=rec.files.length-1;JSON.stringify(rec).length>40000&&k>=0;k--)delete rec.files[k].data;
       await rPost({rid:'cl-'+id,status:'closed',data:rec,photos:ph})}
     closed[id]=rec;if(!saveLocal()&&!remote){dm.className='dm err';dm.textContent='ما قدر الجوال يحفظ الإقفال. افتح الرابط في Chrome أو Safari وحاول مرة ثانية.';dOk.disabled=false;delete closed[id];return}draw();
-    if(local&&!remote){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
+    if(false){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
       shareFiles=[];for(const f of picked){const img=/^image\//.test(f.type);shareFiles.push(img?new File([await shrink(f,1600,.85)],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):f)}
       dm.className='dm';dm.textContent='تم الإقفال ✓ — أرسل الصورة لقروب لجنة السلامة على الواتساب.';
       document.getElementById('pk').hidden=true;dn.hidden=true;dOk.dataset.share='1';dOk.textContent='📤 إرسال الإثبات عبر واتساب';dOk.disabled=false;return}
@@ -235,7 +235,7 @@ function openExt(id){xcur=id;const x=D.items.find(i=>i.id===id);document.getElem
 document.getElementById('xX').addEventListener('click',()=>dlx.close());
 document.getElementById('xOk').addEventListener('click',async e=>{const b=e.currentTarget,id=xcur;if(!id||EXT[id])return dlx.close();b.disabled=true;
   const rec={days:document.getElementById('xd3').checked?3:2,ts:Date.now(),note:document.getElementById('xn').value.trim()};
-  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);if(remote&&local)await rPost({rid:'ex-'+id,status:'ext',data:rec});EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local&&!remote){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
+  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);if(remote&&local)await rPost({rid:'ex-'+id,status:'ext',data:rec});EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(false){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
   catch(err){xm.className='dm err';xm.textContent='تعذّر حفظ التمديد، حاول مرة أخرى.';b.disabled=false}});
 (async()=>{try{[DB,AS]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('assets')])}catch(e){}
   if(!DB||!AS)return;local=false;
