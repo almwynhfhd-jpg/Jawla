@@ -16,7 +16,10 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .w{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.iab{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fde68a;color:#5b3a00;font-weight:700;font-size:15px}
+.sv{display:block;font-size:12px;color:var(--mu);margin-top:4px}
 </style>
+<script src="config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -119,6 +122,7 @@ dialog::backdrop{background:rgba(30,18,10,.55)}
   </div>
   <div class="df"><button type="button" class="ok" id="xOk">تأكيد التمديد</button><button type="button" id="xX">إلغاء</button></div>
 </dialog>
+<div class="w"><p class="iab" id="iab" hidden>⚠️ أنت فاتح الرابط من داخل الواتساب، وممكن ما ينحفظ الإقفال. اضغط ⋮ أو زر المشاركة واختر «فتح في المتصفح» (Chrome أو Safari).</p></div>
 <main class="w" id="list" aria-live="off"></main>
 <div class="w"><p class="ft">مدة كل ملاحظة محسوبة من الأحد 20 ديسمبر الساعة 6:27 مساءً (بتوقيت الرياض)، ويوم واحد يعني 24 ساعة. لا تُقفل الملاحظة إلا بعد إرفاق صورة أو ملف يثبت الإقفال، وبعد الإقفال أرسل صورة الإثبات لقروب لجنة السلامة على الواتساب. الرمز المعلَّم بـ * هو أقرب معيار للملاحظة.</p><p class="wl">⚠️ سوف يتم تحويل الملاحظات غير المغلقة التي ليست باستطاعة الإدارة أو القسم في مستشفى اليمامة إلى قائد مسار التجمع</p></div>
 
@@ -142,6 +146,13 @@ const FIXED={closed:{},ext:{}};
 let closed={...FIXED.closed},DB=null,AS=null,local=true;try{Object.assign(closed,JSON.parse(localStorage.getItem(LKEY)||'{}'));EXT={...FIXED.ext,...JSON.parse(localStorage.getItem('cbahi-ext-v1')||'{}')}}catch(e){}
 let shareFiles=[],shareText='';
 const waOpen=t=>{location.href='https://wa.me/?text='+encodeURIComponent(t)};
+const CFG=window.JAWLA||{},RURL=CFG.url||'',remote=!!RURL;
+async function rPost(o){await fetch(RURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.wkey,kind:'cbahi',date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'}),site:'',form:'',dept:'',who:'',lead:'',done:'',all:'',C:'',N:'',X:'',pct:''},o))})}
+async function rPull(){if(!remote)return;try{const r=await fetch(RURL+'?key='+encodeURIComponent(CFG.wkey)+'&kind=cbahi&full=1',{cache:'no-store'});const j=await r.json();if(!j.ok)return;
+  const c={},x={};for(const w of j.rows||[]){let d={};try{d=JSON.parse(w.data||'{}')}catch(e){}const id=String(w.rid).slice(3);
+    if(w.rid.startsWith('cl-')&&w.status==='closed')c[id]=d;if(w.rid.startsWith('ex-')&&w.status==='ext')x[id]=d}
+  closed=Object.assign({},FIXED.closed,c);EXT=Object.assign({},FIXED.ext,x);try{localStorage.setItem(LKEY,JSON.stringify(closed));localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(e){}draw()}catch(e){}}
+if(!remote&&/; wv\)|WhatsApp|FBAN|FBAV|Instagram|Snapchat|Line\//i.test(navigator.userAgent)||(!remote&&/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)))document.getElementById('iab').hidden=false;
 let site='',hide=false;
 const SITES=['طوارئ النساء','العمليات','الأشعة'];
 const bar=document.getElementById('bar');
@@ -177,7 +188,7 @@ function tick(){
   else{document.getElementById('nextT').textContent=late.length?'متأخرة':'تمت';document.getElementById('nextL').textContent=late.length?`${late.length} ملاحظات تجاوزت موعدها`:'كل الملاحظات مغلقة'}}
 bar.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;site=b.dataset.s;bar.querySelectorAll('button[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 document.getElementById('hide').addEventListener('change',e=>{hide=e.target.checked;draw()});
-function evid(c){const f=(c.files||[]).map(x=>{const u=x.data||('/_blob/'+encodeURIComponent(x.id));return /^image\//.test(x.type)?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.name||'صورة الإقفال')}"></a>`:`<a class="pdf" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.name||'مرفق')}</a>`}).join('');
+function evid(c){const f=(c.files||[]).map(x=>{if(!x.data&&!x.id)return `<span class="pdf">📎 ${esc(x.name||'مرفق')}</span>`;const u=x.data||('/_blob/'+encodeURIComponent(x.id));return /^image\//.test(x.type)?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.name||'صورة الإقفال')}"></a>`:`<a class="pdf" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.name||'مرفق')}</a>`}).join('');
   const d=c.ts?new Date(c.ts):null;return `<div class="ev">${f}</div>${d?`<span class="nb">${d.toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})} ${d.toLocaleTimeString('ar-u-nu-latn',{hour:'numeric',minute:'2-digit'})}</span>`:''}${c.note?`<span class="nb">${esc(c.note)}</span>`:''}`}
 const dlg=document.getElementById('dlg'),fi=document.getElementById('fi'),pv=document.getElementById('pv'),dm=document.getElementById('dm'),dOk=document.getElementById('dOk'),dn=document.getElementById('dn');
 let cur=null,picked=[],reopen=false;
@@ -196,16 +207,20 @@ dOk.addEventListener('click',async()=>{const id=cur;if(!id)return;
   dOk.disabled=true;
   try{
     if(reopen){if(dOk.dataset.sure!=='1'){dOk.dataset.sure='1';dOk.textContent='اضغط مرة ثانية للتأكيد';dOk.disabled=false;return}
-      delete dOk.dataset.sure;if(DB&&!local)await DB.doc('closures/'+id).delete();delete closed[id];saveLocal();dlg.close();draw();return}
+      delete dOk.dataset.sure;if(DB&&!local)await DB.doc('closures/'+id).delete();if(remote&&local)await rPost({rid:'cl-'+id,status:'open',data:{}});delete closed[id];saveLocal();dlg.close();draw();return}
     if(!picked.length){dm.textContent='أرجو إرفاق مرفق أو صورة من الإقفال.';dm.className='dm err';return}
     const files=[];let n=0;
     for(const f of picked){n++;dm.className='dm';dm.textContent=`جارٍ رفع المرفق ${n} من ${picked.length}…`;
       const img=/^image\//.test(f.type),blob=img?await shrink(f,1600,.85):f,type=img?'image/jpeg':(f.type||'application/pdf');
       if(AS&&!local){const r=await AS.upload(new Blob([blob],{type}));files.push({id:r.id,name:f.name,type})}
-      else files.push({data:await toData(img?await shrink(f,500,.7):blob),name:f.name,type})}
+      else if(img)files.push({data:await toData(await shrink(f,360,.6)),name:f.name,type,full:remote?await toData(blob):undefined});
+      else files.push({name:f.name,type})}
     const rec={ts:Date.now(),files,note:dn.value.trim()};
     if(DB&&!local)await DB.doc('closures/'+id).set(rec);
-    closed[id]=rec;saveLocal();draw();
+    if(remote&&local){dm.className='dm';dm.textContent='جارٍ حفظ الإقفال…';const ph=[];rec.files.forEach((f,i)=>{if(f.full){const pid='cb-'+id.replace(/[^\w-]/g,'_')+'-'+rec.ts+'-'+i;ph.push({id:pid,data:f.full});f.ph=pid}delete f.full});
+      for(let k=rec.files.length-1;JSON.stringify(rec).length>40000&&k>=0;k--)delete rec.files[k].data;
+      await rPost({rid:'cl-'+id,status:'closed',data:rec,photos:ph})}
+    closed[id]=rec;if(!saveLocal()&&!remote){dm.className='dm err';dm.textContent='ما قدر الجوال يحفظ الإقفال. افتح الرابط في Chrome أو Safari وحاول مرة ثانية.';dOk.disabled=false;delete closed[id];return}draw();
     if(local){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
       shareFiles=[];for(const f of picked){const img=/^image\//.test(f.type);shareFiles.push(img?new File([await shrink(f,1600,.85)],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):f)}
       dm.className='dm';dm.textContent='تم الإقفال ✓ — أرسل الصورة لقروب لجنة السلامة على الواتساب.';
@@ -213,14 +228,14 @@ dOk.addEventListener('click',async()=>{const id=cur;if(!id)return;
     dlg.close()}
   catch(e){dm.className='dm err';dm.textContent=e&&e.code==='quota_exceeded'?'امتلأت مساحة الحفظ، لم يُحفظ الإقفال.':'تعذّر الحفظ، حاول مرة أخرى.';dOk.disabled=false}});
 document.getElementById('dX').addEventListener('click',()=>{delete dOk.dataset.sure;dlg.close()});
-function saveLocal(){if(!local)return;try{localStorage.setItem(LKEY,JSON.stringify(closed))}catch(x){}}
+function saveLocal(){if(!local)return true;try{localStorage.setItem(LKEY,JSON.stringify(closed));return JSON.parse(localStorage.getItem(LKEY)||'{}')&&true}catch(x){return false}}
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.cl');if(b){openDlg(b.dataset.c);return}const x=e.target.closest('.ex');if(x&&!x.disabled)openExt(x.dataset.e)});
 const dlx=document.getElementById('dlx'),xm=document.getElementById('xm');let xcur=null;
 function openExt(id){xcur=id;const x=D.items.find(i=>i.id===id);document.getElementById('xS').textContent=`${x.s} · ${x.d} · ${x.q}`;document.getElementById('xd2').checked=true;document.getElementById('xn').value='';xm.textContent='';xm.className='dm';document.getElementById('xOk').disabled=false;dlx.showModal()}
 document.getElementById('xX').addEventListener('click',()=>dlx.close());
 document.getElementById('xOk').addEventListener('click',async e=>{const b=e.currentTarget,id=xcur;if(!id||EXT[id])return dlx.close();b.disabled=true;
   const rec={days:document.getElementById('xd3').checked?3:2,ts:Date.now(),note:document.getElementById('xn').value.trim()};
-  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
+  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);if(remote&&local)await rPost({rid:'ex-'+id,status:'ext',data:rec});EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
   catch(err){xm.className='dm err';xm.textContent='تعذّر حفظ التمديد، حاول مرة أخرى.';b.disabled=false}});
 (async()=>{try{[DB,AS]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('assets')])}catch(e){}
   if(!DB||!AS)return;local=false;
@@ -229,7 +244,7 @@ document.getElementById('xOk').addEventListener('click',async e=>{const b=e.curr
   DB.collection('closures').onSnapshot(q=>{if(!q.metadata.fromCache)clearTimeout(t);const m={};q.docs.forEach(d=>{m[d.id]=d.data()});closed=m;draw()},()=>{clearTimeout(t)});
   DB.collection('extensions').onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});EXT=m;draw()},()=>{})})();
 addEventListener('claude:export',e=>e.detail.setRows('#list',D.items.map(x=>({'الموقع':x.s,'القسم':x.d,'البند':x.n+' '+x.t,'الملاحظة':x.o,'الخطورة':x.r,'رمز المعيار':x.c,'المطلوب':x.q,'الموعد':dl(due(x)),'التمديد':EXT[x.id]?EXT[x.id].days+' أيام':'','الحالة':closed[x.id]?'مغلقة':'مفتوحة','ملاحظة الإقفال':closed[x.id]?.note||''}))));
-draw();setInterval(tick,1000);
+draw();setInterval(tick,1000);if(remote){rPull();setInterval(rPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rPull()})}
 }
 </script>
 </body>
