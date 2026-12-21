@@ -196,7 +196,9 @@ html[dir=ltr] .pg{direction:ltr}
 .addrow{display:flex;gap:8px;margin-top:8px}.addrow button{flex:1;padding:10px;border-radius:10px;font:700 14px Tajawal,sans-serif}
 .cxt{display:inline-block;margin-inline-start:6px;font-size:11px;color:#6b4fbb;background:#efeafd;border-radius:6px;padding:1px 6px;vertical-align:middle}
 .cxdel{margin-inline-start:auto;border:0;background:none;color:#b42318;font:600 12px Tajawal,sans-serif;padding:2px 4px;flex:none}
-.pg .onote{margin-top:6px;padding-top:6px;border-top:1px dashed #f3c7c2;font-size:12.5px}.pg .onote small{display:inline-block;margin-inline-end:10px;color:#3b4a5c}
+.pg .onote{margin-top:6px;padding-top:6px;border-top:1px dashed #f3c7c2;font-size:12.5px}
+.rwhoB{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.rwhoB>div{background:#fff7ed;border:2px solid #e8742a;border-radius:12px;padding:10px 14px;text-align:center}.rwhoB small{display:block;font-size:12px;color:#9a4a12;font-weight:700}.rwhoB b{display:block;font-size:20px;color:#1B3F6B;margin-top:2px}
+.rwho{margin-top:6px;font-size:12.5px;color:#9a4a12;background:#fff7ed;border-radius:8px;padding:4px 8px;display:inline-block}.pg .onote small{display:inline-block;margin-inline-end:10px;color:#3b4a5c}
 .pg .robs{border:1px solid #d5dbe3;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:12.5px}.pg .robs small{color:#5b6878}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -252,6 +254,7 @@ const act=()=>actOf(ALL.cur,S());
 const ncOf=(f,s)=>s?actOf(f,s).filter(([k])=>s.ans[k]==='N'):[];
 const ncList=()=>ncOf(ALL.cur,S());
 const UNIT='القسم المدقَّق';
+const SITE_SUG=['طوارئ الأطفال','طوارئ النساء','الطوارئ العامة','العمليات','الأشعة','المختبر','العيادات الخارجية','التنويم','العناية المركزة','الصيدلية'];
 const norm=x=>String(x||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ء/g,'').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 function repOf(f,s){const u=norm(s.info[UNIT]),m={};ncOf(f,s).forEach(([k],i)=>{const prev=u&&!k.includes('.')?(ALL.h||[]).filter(r=>r.f===f&&r.rid!==s.rid&&norm(r.unit)===u&&r.nc.map(String).includes(k)).length:null;m[k]={i:i+1,t:prev==null?null:prev+1}});return m}
 const repInfo=()=>repOf(ALL.cur,S());
@@ -295,6 +298,7 @@ const fld=(k,lab,type,id)=>{
   if(type==='area')return `<div><label for="${id}">${lab}</label><textarea id="${id}" data-k="${k}"></textarea></div>`;
   if(type==='dec')return `<div style="grid-column:1/-1"><label for="${id}">${lab}</label><select id="${id}" data-k="${k}"><option value="">— لم يُحدَّد بعد —</option><option value="up">${DEC.up}</option><option value="dept">${DEC.dept}</option></select></div>`;
   if(type==='risk')return `<div><label for="${id}">${lab}</label><select id="${id}" data-k="${k}"><option value="">—</option><option value="4">4 — خطورة شديدة</option><option value="3">3 — عالية الخطورة</option><option value="2">2 — متوسطة الخطورة</option><option value="1">1 — منخفضة الخطورة</option></select></div>`;
+  if(lab===UNIT)return `<div><label for="${id}">الموقع المفحوص <small style="font-weight:400;opacity:.75">(اسم الموقع اللي تمت فيه الجولة)</small></label><input id="${id}" data-k="${k}" type="text" list="siteList" placeholder="مثال: طوارئ الأطفال"><datalist id="siteList">${SITE_SUG.map(x=>`<option value="${x}">`).join('')}</datalist></div>`;
   return `<div><label for="${id}">${lab}</label><input id="${id}" data-k="${k}" type="${type==='date'?'date':'text'}"${lab==='رقم البند'?' inputmode="numeric"':''}></div>`;
 };
 const getK=k=>{const p=k.split('|');let o=S();for(let i=0;i<p.length-1;i++){o=o[p[i]]??(o[p[i]]={});}return [o,p[p.length-1]]};
@@ -442,22 +446,24 @@ const phOf=(s,k)=>(s.ph||[]).filter(x=>String(x.n)===k&&PH[x.id]);
 function phRows(ph,B){for(let i=0;i<ph.length;i+=2)B.push({t:'el',html:`<div class="rph">${ph.slice(i,i+2).map(x=>`<div><div class="im" style="background-image:url(${PH[x.id]})"></div>${x.note?`<small>${esc(x.note)}</small>`:''}</div>`).join('')}</div>`})}
 const repChips=(r,j,e)=>`${e?`<i class="c mu">طفاية ${esc(e)}</i>`:''}${r?`<i class="c no">ملاحظة ${r.i}</i><i class="c ${r.t>1?'hot':'mu'}">${r.t==null?'التكرار غير محسوب':r.t===1?'أول مرة':'تكرار — المرة '+r.t}</i>`:''}${j.dec==='up'?`<i class="c no">قرار نائب رئيس اللجنة: ${DEC.up}</i>`:j.dec==='dept'?`<i class="c mu">قرار نائب رئيس اللجنة: ${DEC.dept}</i>`:''}${j.loc?`<i class="c mu">الموقع: ${esc(j.loc)}</i>`:''}${j.dept?`<i class="c mu">القسم المسؤول: ${esc(j.dept)}</i>`:''}`;
 function ncCards(f,s,B){const R=repOf(f,s),L=ncOf(f,s);if(!L.length){B.push({t:'el',html:'<div class="rok">جميع البنود متوافقة</div>'});return}
-  L.forEach(([k,t])=>{const ph=phOf(s,k);const o=(s.ob||{})[k]||{};B.push({t:'el',html:`<div class="rcard${ph.length?' kn':''}"><div class="rq"><span class="rn">${esc(base(k))}</span><span>${esc(t)}</span></div><div class="chips"><i class="c no">غير متوافق</i>${repChips(R[k],s.lj[k]||{},k.split('@')[1])}${o.risk?`<i class="c r${esc(o.risk)}">خطورة ${esc(o.risk)}</i>`:''}</div>${obLine(o)}</div>`});phRows(ph,B)})}
+  L.forEach(([k,t])=>{const ph=phOf(s,k);const o=(s.ob||{})[k]||{};B.push({t:'el',html:`<div class="rcard${ph.length?' kn':''}"><div class="rq"><span class="rn">${esc(base(k))}</span><span>${esc(t)}</span></div><div class="chips"><i class="c no">غير متوافق</i>${repChips(R[k],s.lj[k]||{},k.split('@')[1])}${o.risk?`<i class="c r${esc(o.risk)}">خطورة ${esc(o.risk)}</i>`:''}</div>${obLine(o)}${whoLine(f,s)}</div>`});phRows(ph,B)})}
 const obLine=o=>(o.note||o.act||o.own||o.date||o.loc)?`<div class="onote">${o.note?`<div><b>الملاحظة:</b> ${esc(o.note)}</div>`:''}${[o.loc&&'الموقع: '+o.loc,o.act&&'الإجراء التصحيحي: '+o.act,o.own&&'المسؤول: '+o.own,o.date&&'تاريخ الإغلاق: '+o.date].filter(Boolean).map(x=>`<small>${esc(x)}</small>`).join('')}</div>`:'';
 function obsCards(s,B){return;const ob=(s.obs||[]).filter(o=>o.note||o.num);if(!ob.length)return;B.push(rsub('الملاحظات المرصودة والإجراءات التصحيحية'));
   ob.forEach(o=>B.push({t:'el',html:`<div class="robs"><div class="chips">${o.num?`<i class="c mu">بند ${esc(o.num)}</i>`:''}${o.risk?`<i class="c r${esc(o.risk)}">خطورة ${esc(o.risk)}</i>`:''}</div><div>${esc(o.note)}</div><small>${[o.loc&&'الموقع: '+o.loc,o.act&&'الإجراء: '+o.act,o.own&&'المسؤول: '+o.own,o.date&&'الإغلاق: '+o.date].filter(Boolean).map(esc).join(' · ')}</small></div>`}))}
 function apCards(f,s,B,only){const ap=FORMS[f].approvers.map((t,i)=>[t,s.ap[i]||{}]).slice(0,only||9);B.push(rsub('اعتماد الجولة'));
   B.push({t:'el',html:`<div class="rap">${ap.map(([t,a])=>`<div><b>${esc(t)}</b><span>${esc(a.name||'—')}</span><small style="display:block;margin-top:4px">${esc(a.date||'')}</small></div>`).join('')}</div>`})}
+const whoBox=(f,s)=>({t:'el',html:`<div class="rwhoB"><div><small>📍 الموقع المفحوص</small><b>${esc((s.info[UNIT]||'').trim()||'—')}</b></div><div><small>القسم الذي أجرى الجولة</small><b>${esc(FORMS[f].title.replace('نموذج فحص ',''))}</b></div></div>`});
+const whoLine=(f,s)=>`<div class="rwho">📍 الموقع: <b>${esc((s.info[UNIT]||'').trim()||'—')}</b> · أجرى الجولة: <b>${esc(FORMS[f].title.replace('نموذج فحص ',''))}</b></div>`;
 const stTiles=c=>tiles([['متوافق',c.C,'ok'],['غير متوافق',c.N,'no'],['لا ينطبق',c.X],['نسبة الالتزام',pct(c)+'%']]);
 const ST={C:['ok','متوافق'],N:['no','غير متوافق'],X:['mu','لا ينطبق']};
 function fullBlocks(){
-  const f=ALL.cur,s=S(),R=repOf(f,s),c=cnt(f,s),B=[cov(HOSP,FORMS[f].title,infoLine(s)),stTiles(c)];
+  const f=ALL.cur,s=S(),R=repOf(f,s),c=cnt(f,s),B=[cov(HOSP,FORMS[f].title,infoLine(s)),whoBox(f,s),stTiles(c)];
   FORMS[f].sections.forEach((sec,si)=>{if(secOff(f,si))return;B.push(rsub(sec.title));
     secList(f,s,si).forEach(x=>{if(x.g){B.push({t:'el',html:`<div class="rgrp kn">${esc(x.g)}</div>`});return}
       if(isOff(f,x.k))return;const a=s.ans[x.k],ph=phOf(s,x.k),st=ST[a]||['mu','—'];
-      B.push({t:'el',html:`<div class="ritem ${a||''}${ph.length?' kn':''}"><span class="rn">${esc(base(x.k))}</span><div class="tx">${esc(x.t)}${a==='N'?`<div class="chips">${repChips(R[x.k],s.lj[x.k]||{})}${((s.ob||{})[x.k]||{}).risk?`<i class="c r${esc(s.ob[x.k].risk)}">خطورة ${esc(s.ob[x.k].risk)}</i>`:''}</div>${obLine((s.ob||{})[x.k]||{})}`:''}</div><i class="c ${st[0]}">${st[1]}</i></div>`});phRows(ph,B)})});
+      B.push({t:'el',html:`<div class="ritem ${a||''}${ph.length?' kn':''}"><span class="rn">${esc(base(x.k))}</span><div class="tx">${esc(x.t)}${a==='N'?`<div class="chips">${repChips(R[x.k],s.lj[x.k]||{})}${((s.ob||{})[x.k]||{}).risk?`<i class="c r${esc(s.ob[x.k].risk)}">خطورة ${esc(s.ob[x.k].risk)}</i>`:''}</div>${obLine((s.ob||{})[x.k]||{})}${whoLine(f,s)}`:''}</div><i class="c ${st[0]}">${st[1]}</i></div>`});phRows(ph,B)})});
   obsCards(s,B);apCards(f,s,B);return B}
-function ncBlocks(){const f=ALL.cur,s=S(),c=cnt(f,s),B=[cov(HOSP,'البنود غير المتوافقة — '+short(f),infoLine(s)),stTiles(c),rsub(`البنود غير المتوافقة (${c.N})`)];
+function ncBlocks(){const f=ALL.cur,s=S(),c=cnt(f,s),B=[cov(HOSP,'البنود غير المتوافقة — '+short(f),infoLine(s)),whoBox(f,s),stTiles(c),rsub(`البنود غير المتوافقة (${c.N})`)];
   ncCards(f,s,B);obsCards(s,B);apCards(f,s,B,1);return B}
 function paginate(B,label){
   const host=$('host');host.innerHTML='';const pages=[];let pc;
@@ -510,7 +516,7 @@ const DOCT='لجنة السلامة الأسبوعية',HOSP='نموذج فحص 
 const dept=()=>F().title.replace('نموذج فحص ','');
 const fname=nc=>[DOCT,nc?'البنود غير المتوافقة':'',dept(),(S().info[UNIT]||'').trim(),S().info['تاريخ الجولة']||today()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';
 async function doSave(btn,which){
-  if(!(S().info[UNIT]||'').trim()){const i=F().info.indexOf(UNIT),e=$('in'+i);msg('اكتب «'+UNIT+'» أولاً عشان يطلع اسم الموقع في الملف');if(e){e.scrollIntoView({block:'center'});e.focus()}return}
+  if(!(S().info[UNIT]||'').trim()){const i=F().info.indexOf(UNIT),e=$('in'+i);msg('اكتب «الموقع المفحوص» أولاً عشان يطلع اسم الموقع في الملف');if(e){e.scrollIntoView({block:'center'});e.focus()}return}
   for(const p of phList())await phGet(p.id);
   if(!DL){const f=F();await showPages(btn,which==='nc'?ncBlocks():fullBlocks(),which==='nc'?'البنود غير المتوافقة — '+f.title:f.title);return}
   const old=btn.textContent;btn.textContent='جارٍ تجهيز الملف…';btn.setAttribute('aria-busy','true');msg('');
@@ -586,7 +592,7 @@ if(LANG==='en'){const w0=waText;waText=()=>trT(w0())}
 }
 
 </script>
-<script>(()=>{const B="20261220155006";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/BUILD_ID="(\d+)"/);if(m&&m[1]!==B){let last=0;try{last=+sessionStorage.getItem('upd')||0}catch(e){}if(Date.now()-last>60000){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1])}}}catch(e){}busy=0}
-const BUILD_ID="20261220155006";setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261221194525";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/BUILD_ID="(\d+)"/);if(m&&m[1]!==B){let last=0;try{last=+sessionStorage.getItem('upd')||0}catch(e){}if(Date.now()-last>60000){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1])}}}catch(e){}busy=0}
+const BUILD_ID="20261221194525";setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
