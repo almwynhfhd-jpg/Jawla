@@ -124,7 +124,7 @@ dialog::backdrop{background:rgba(30,18,10,.55)}
 </dialog>
 <div class="w"><p class="iab" id="iab" hidden>⚠️ أنت فاتح الرابط من داخل الواتساب، وممكن ما ينحفظ الإقفال. اضغط ⋮ أو زر المشاركة واختر «فتح في المتصفح» (Chrome أو Safari).</p></div>
 <main class="w" id="list" aria-live="off"></main>
-<div class="w"><p class="ft">مدة كل ملاحظة محسوبة من الأحد 20 ديسمبر الساعة 6:27 مساءً (بتوقيت الرياض)، ويوم واحد يعني 24 ساعة. لا تُقفل الملاحظة إلا بعد إرفاق صورة أو ملف يثبت الإقفال، وبعد الإقفال أرسل صورة الإثبات لقروب لجنة السلامة على الواتساب. الرمز المعلَّم بـ * هو أقرب معيار للملاحظة.</p><p class="wl">⚠️ سوف يتم تحويل الملاحظات غير المغلقة التي ليست باستطاعة الإدارة أو القسم في مستشفى اليمامة إلى قائد مسار التجمع</p></div>
+<div class="w"><p class="ft">مدة كل ملاحظة محسوبة من الأحد 20 ديسمبر الساعة 6:27 مساءً (بتوقيت الرياض)، ويوم واحد يعني 24 ساعة. لا تُقفل الملاحظة إلا بعد إرفاق صورة أو ملف يثبت الإقفال، ويظهر الإقفال وصورته عند الجميع تلقائياً. الرمز المعلَّم بـ * هو أقرب معيار للملاحظة.</p><p class="wl">⚠️ سوف يتم تحويل الملاحظات غير المغلقة التي ليست باستطاعة الإدارة أو القسم في مستشفى اليمامة إلى قائد مسار التجمع</p></div>
 
 <script>
 {
@@ -221,7 +221,7 @@ dOk.addEventListener('click',async()=>{const id=cur;if(!id)return;
       for(let k=rec.files.length-1;JSON.stringify(rec).length>40000&&k>=0;k--)delete rec.files[k].data;
       await rPost({rid:'cl-'+id,status:'closed',data:rec,photos:ph})}
     closed[id]=rec;if(!saveLocal()&&!remote){dm.className='dm err';dm.textContent='ما قدر الجوال يحفظ الإقفال. افتح الرابط في Chrome أو Safari وحاول مرة ثانية.';dOk.disabled=false;delete closed[id];return}draw();
-    if(local){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
+    if(local&&!remote){const x=D.items.find(i=>i.id===id);shareText=`✅ تم إقفال الملاحظة\n${x.s} · ${x.d}\n${x.q}\n${x.c}${rec.note?'\n'+rec.note:''}`;
       shareFiles=[];for(const f of picked){const img=/^image\//.test(f.type);shareFiles.push(img?new File([await shrink(f,1600,.85)],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):f)}
       dm.className='dm';dm.textContent='تم الإقفال ✓ — أرسل الصورة لقروب لجنة السلامة على الواتساب.';
       document.getElementById('pk').hidden=true;dn.hidden=true;dOk.dataset.share='1';dOk.textContent='📤 إرسال الإثبات عبر واتساب';dOk.disabled=false;return}
@@ -235,7 +235,7 @@ function openExt(id){xcur=id;const x=D.items.find(i=>i.id===id);document.getElem
 document.getElementById('xX').addEventListener('click',()=>dlx.close());
 document.getElementById('xOk').addEventListener('click',async e=>{const b=e.currentTarget,id=xcur;if(!id||EXT[id])return dlx.close();b.disabled=true;
   const rec={days:document.getElementById('xd3').checked?3:2,ts:Date.now(),note:document.getElementById('xn').value.trim()};
-  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);if(remote&&local)await rPost({rid:'ex-'+id,status:'ext',data:rec});EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
+  try{if(DB&&!local)await DB.doc('extensions/'+id).set(rec);if(remote&&local)await rPost({rid:'ex-'+id,status:'ext',data:rec});EXT[id]=rec;if(local)try{localStorage.setItem('cbahi-ext-v1',JSON.stringify(EXT))}catch(x){}dlx.close();draw();if(local&&!remote){const x=D.items.find(i=>i.id===id);waOpen(`⏱ طلب تمديد ${rec.days===2?'يومين':'3 أيام'}\n${x.s} · ${x.d}\n${x.q}${rec.note?'\nالسبب: '+rec.note:''}`)}}
   catch(err){xm.className='dm err';xm.textContent='تعذّر حفظ التمديد، حاول مرة أخرى.';b.disabled=false}});
 (async()=>{try{[DB,AS]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('assets')])}catch(e){}
   if(!DB||!AS)return;local=false;
