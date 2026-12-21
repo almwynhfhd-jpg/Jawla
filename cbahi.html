@@ -246,7 +246,8 @@ document.getElementById('xOk').addEventListener('click',async e=>{const b=e.curr
   DB.collection('closures').onSnapshot(q=>{if(!q.metadata.fromCache)clearTimeout(t);const m={};q.docs.forEach(d=>{m[d.id]=d.data()});closed=m;draw()},()=>{clearTimeout(t)});
   DB.collection('extensions').onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});EXT=m;draw()},()=>{})})();
 addEventListener('claude:export',e=>e.detail.setRows('#list',D.items.map(x=>({'الموقع':x.s,'القسم':x.d,'البند':x.n+' '+x.t,'الملاحظة':x.o,'الخطورة':x.r,'رمز المعيار':x.c,'المطلوب':x.q,'الموعد':dl(due(x)),'التمديد':EXT[x.id]?EXT[x.id].days+' أيام':'','الحالة':closed[x.id]?'مغلقة':'مفتوحة','ملاحظة الإقفال':closed[x.id]?.note||''}))));
-draw();setInterval(tick,1000);if(remote){rPull();setInterval(rPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rPull()})}
+draw();setInterval(tick,1000);
+const BUILD='b1797869508';setInterval(()=>{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('const BUILD=')&&!t.includes("const BUILD='"+BUILD+"'"))location.replace(location.pathname+'?v='+Date.now())}).catch(()=>{})},60000);if(remote){rPull();setInterval(rPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rPull()})}
 }
 </script>
 </body>
