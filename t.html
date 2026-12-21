@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><pre id="o">...</pre><script src="config.js?v=4"></script><script>
+const U='https://script.google.com/macros/s/AKfycbwmeZ88RP-i4YjKYEc4YFXnWLnen1Nm-0WvTtbP67uWlQAofggmMOoQAP64lo8JB1HRgg/exec';
+const o=document.getElementById('o');o.textContent='JAWLA='+JSON.stringify(window.JAWLA)+'\n';
+fetch(U+'?key=ZWByt3FJrQwX&kind=cbahi&full=1',{cache:'no-store'}).then(r=>r.text()).then(t=>o.textContent+='OK '+t.slice(0,600)).catch(e=>o.textContent+='ERR '+e);
+fetch('cbahi.html?x='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>o.textContent+='\nPAGE has wa.me: '+t.includes('wa.me')+' remote=true: '+t.includes('remote=true'));
+</script>
